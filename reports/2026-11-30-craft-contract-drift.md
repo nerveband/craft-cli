@@ -11,7 +11,7 @@ No endpoints added, removed or renamed. No parameters changed.
 - Loosened: PUT /blocks page block `styling.coverImage` no longer lists `url` as required.
 - Docs only: POST /blocks description and markdown text reworded. Page styling title and descriptions dropped on PUT.
 
-craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The washi flags are MCP only. No Go code reads Collection Item `styling` strictly. `docs/command-reference.json` is generated from the pin, so it was regenerated too (first CI run failed on `verify_agent_contract.py` until I did). `go vet`, `go test ./...`, `verify_agent_contract.py`, `validate_clispec.py` and `verify_cli_schemas.py` pass locally.
+craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The washi flags are MCP only. No Go code reads Collection Item `styling` strictly. `docs/command-reference.json` is generated from the pin, so it was regenerated too (first CI run failed on `verify_agent_contract.py` until I did). `go vet`, `go test ./...` and `verify_agent_contract.py` pass locally; the other schema checks pass in PR CI.
 
 ## Root cause of the repeat failures
 
