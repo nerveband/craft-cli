@@ -23,12 +23,46 @@ jobs:
       - run: python3 -m pip install jsonschema==4.26.0
       - run: python3 scripts/validate_clispec.py
       - run: python3 scripts/verify_cli_schemas.py /tmp/craft-cli
+      - run: python3 scripts/test_craft_contract.py
   upstream-drift:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
-      - run: python3 scripts/craft_contract.py --check
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Classify drift
+        id: drift
+        run: |
+          set +e
+          python3 scripts/craft_contract.py --check | tee drift.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          { echo '```'; head -60 drift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # 0 = identical, 10 = non-breaking drift (bot PR below), anything else = breaking or error
+          if [ "$code" != 0 ] && [ "$code" != 10 ]; then exit "$code"; fi
+      - name: Refresh pin and open PR (non-breaking drift only)
+        if: steps.drift.outputs.code == '10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/craft_contract.py
+          go test ./...
+          branch=bot/craft-contract-refresh
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$branch"
+          sed -i -E "s/(craft-rest-space-openapi.json.*\| )[0-9]{4}-[0-9]{2}-[0-9]{2}(, )/\1$(date -u +%F)\2/" docs/contracts/README.md
+          git add docs/contracts
+          git commit -m 'chore: refresh Craft REST contract pin (non-breaking drift)'
+          git push --force origin "$branch"
+          { printf 'Scheduled drift check found only non-breaking changes (additive, constraint or documentation). Tests pass with the refreshed pin.\n\n'; sed 's/^/    /' drift.txt | head -80; } > body.md
+          if gh pr view "$branch" >/dev/null 2>&1; then gh pr edit "$branch" --body-file body.md
+          else gh pr create --head "$branch" --base main --title 'chore: refresh Craft REST contract pin' --body-file body.md; fi
