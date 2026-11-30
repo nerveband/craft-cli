@@ -11,7 +11,7 @@ No endpoints added, removed or renamed. No parameters changed.
 - Loosened: PUT /blocks page block `styling.coverImage` no longer lists `url` as required.
 - Docs only: POST /blocks description and markdown text reworded. Page styling title and descriptions dropped on PUT.
 
-craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The washi flags are MCP only. No Go code reads Collection Item `styling` strictly. `go vet` and `go test ./...` pass with the refreshed pin.
+craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The washi flags are MCP only. No Go code reads Collection Item `styling` strictly. `docs/command-reference.json` is generated from the pin, so it was regenerated too (first CI run failed on `verify_agent_contract.py` until I did). `go vet`, `go test ./...`, `verify_agent_contract.py`, `validate_clispec.py` and `verify_cli_schemas.py` pass locally.
 
 ## Root cause of the repeat failures
 
@@ -20,7 +20,7 @@ craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The
 ## Fix (on this branch)
 
 - `scripts/craft_contract.py --check` now classifies drift. Exit 0 identical, 10 non-breaking, 1 breaking. Documentation keys are ignored. Breaking: removed paths, fields, enum values or parameters; type/format changes; newly required request fields or parameters. Constraint changes (pattern, min/max, default) count as non-breaking, because the CLI does not validate them locally.
-- Workflow: breaking fails the job. Non-breaking refreshes the pin, runs `go test ./...`, and opens or updates the PR `bot/craft-contract-refresh`. Merging stays manual.
+- Workflow: breaking fails the job. Non-breaking refreshes the pin, regenerates `docs/command-reference.json`, runs the Go tests and `verify_agent_contract.py`, and opens or updates the PR `bot/craft-contract-refresh`. Merging stays manual.
 - `scripts/test_craft_contract.py` (12 cases) runs in the offline job.
 - README in docs/contracts describes the new behavior.
 
