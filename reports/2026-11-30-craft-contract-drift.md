@@ -19,22 +19,25 @@ craft-cli impact: none. REST `separatorStyle` is passed through as raw JSON. The
 
 ## Fix (on this branch)
 
-- `scripts/craft_contract.py --check` now classifies drift. Exit 0 identical, 10 non-breaking, 1 breaking. Documentation keys are ignored. Breaking: removed paths, fields, enum values or parameters; type/format changes; newly required request fields or parameters. Constraint changes (pattern, min/max, default) count as non-breaking, because the CLI does not validate them locally.
-- Workflow: breaking fails the job. Non-breaking refreshes the pin, regenerates `docs/command-reference.json`, runs the Go tests and `verify_agent_contract.py`, and opens or updates the PR `bot/craft-contract-refresh`. Merging stays manual.
+The pin ships embedded in the binary, so refreshing it between releases reaches no user. The weekly job now raises an alarm only. It no longer maintains the pin.
+
+- `scripts/craft_contract.py --check` classifies drift. Exit 0 identical, 10 non-breaking, 1 breaking. It ignores documentation keys. Breaking: removed paths, fields, enum values or parameters; type/format changes; newly required request fields or parameters. Constraint changes (pattern, min/max, default) count as non-breaking, because the CLI does not validate them locally.
+- Weekly `upstream-drift` job: (1) live read-only smoke test `TestLiveRESTRead` against the public test endpoint, (2) schema classifier. It fails only on smoke failure or breaking drift. Non-breaking drift passes with a notice. No bot PRs, no write permissions.
+- `TestLiveRESTRead` now covers connection, documents, document blocks, search, folders, tasks, collections and collection items. It asserts the IDs and types the CLI reads, because Go JSON decoding silently ignores renamed fields.
+- Pin refresh moved to the release flow: `prompts/release.md` step 3a and `AGENTS.md`.
 - `scripts/test_craft_contract.py` (12 cases) runs in the offline job.
-- README in docs/contracts describes the new behavior.
 
 ## Before and after
 
-| Measure | Before | After |
+| Run | Before | After |
 |---|---|---|
-| Scheduled runs failed, last 10 | 7 of 10 | 0 of 10 would fail (replay below) |
-| This drift | exit 1, failure email | exit 10, bot PR |
+| 2026-11-30 scheduled (this drift) | failure email | pass with notice (exit 10, 0 breaking of 33 changes) |
+| Earlier scheduled failures (10-05 to 11-23, 6 runs) | failure email | not replayable: their live schemas were not saved |
 
-Replay of the pin history with the classifier: 0f5e9ce vs c29b139 → 0 breaking; 165ea7c → fab0031 → 0 and 0 changes; current drift → 0 breaking, 33 non-breaking. fab0031 → 0f5e9ce flagged 8 breaking, all false positives: a schema moved `anyOf` into an `allOf` wrapper, and the classifier does not unwrap that. That is the conservative direction. I could not replay the 6 older failed runs, because their live schema is not recorded.
+Last 10 scheduled runs: 7 failed. Every one was fixed by a plain pin refresh, which suggests noise, but only today's run is verified. Pin-history replay: two refreshes classify as 0 breaking. One (fab0031 → 0f5e9ce) flags 8 false breaking changes, because a schema moved `anyOf` into an `allOf` wrapper. That errs toward alerting.
 
 ## Limits
 
-- The bot PR needs Settings → Actions → "Allow GitHub Actions to create pull requests". Not verified, and the workflow has not run on GitHub yet. Local checks only.
-- GITHUB_TOKEN PRs do not trigger the CI workflow by themselves. Reviewers should run the workflow manually on that branch or push an empty commit.
-- All 45 operations are covered by the inventory test, so the whole pin counts as used. Structural moves (like the allOf wrapper) show as breaking until reviewed.
+- The new scheduled job has not run on GitHub yet. It runs on the next Monday cron or a manual dispatch. The smoke test passed locally against the live endpoint.
+- The smoke test depends on the public test endpoint staying up and holding at least one document.
+- Structural schema moves (like the allOf wrapper) still alert until a person reviews them.

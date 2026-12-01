@@ -48,6 +48,7 @@ Only for an explicitly requested release. When the user says "go release", "run 
 
 - Run the full pre-release checks: `go test ./...`, `go vet ./...`, and `go build -o craft-cli .`
 - Verify `cmd/root.go` has the intended version before tagging
+- Refresh the Craft REST contract pin (`python3 scripts/craft_contract.py --check`, review, then refresh and regenerate `docs/command-reference.json`); see `prompts/release.md` step 3a. The weekly CI job only alarms on breaking drift; it never refreshes the pin
 - Run the documented live/core CLI checks and output-format checks when credentials/profiles are available
 - Check direct dependencies with `go list -m -u -f '{{if and (not .Indirect) .Update}}{{.Path}} {{.Version}} -> {{.Update.Version}}{{end}}' all`. Apply every direct update before releasing (`go get PKG@latest && go mod tidy`), then re-run `go vet ./...` and `go test ./...`. Do not defer updates to a later release. This includes `github.com/creativeprojects/go-selfupdate`, which powers `craft upgrade`
 - Verify the upgrader with the new dependencies before tagging: build a throwaway binary with an older version (`go build -ldflags "-X github.com/ashrafali/craft-cli/cmd.version=OLD" -o /tmp/upg/craft .`; the binary must be named `craft` or the updater cannot find it in the archive), run `/tmp/upg/craft upgrade`, and confirm it installs the latest published release. Also check the pinned GitHub Actions in `.github/workflows/` for newer majors and Node runtime deprecation annotations

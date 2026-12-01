@@ -25,11 +25,10 @@ jobs:
       - run: python3 scripts/verify_cli_schemas.py /tmp/craft-cli
       - run: python3 scripts/test_craft_contract.py
   upstream-drift:
+    # Weekly breakage alarm. Fails only when Craft breaks something craft-cli uses.
+    # The pin is refreshed at release time (prompts/release.md), not here.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -38,33 +37,18 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - name: Classify drift
-        id: drift
+      - name: Live read-only smoke test (public test endpoint)
+        run: go test ./internal/api -run '^TestLiveRESTRead$' -count=1 -v
+        env:
+          CRAFT_LIVE_TESTS: '1'
+          CRAFT_LIVE_REST_URL: https://connect.craft.do/links/HHRuPxZZTJ6/api/v1
+      - name: Classify schema drift (fails on breaking changes only)
         run: |
           set +e
-          python3 scripts/craft_contract.py --check | tee drift.txt
-          code=${PIPESTATUS[0]}
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+          python3 scripts/craft_contract.py --check > drift.txt
+          code=$?
+          cat drift.txt
           { echo '```'; head -60 drift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          # 0 = identical, 10 = non-breaking drift (bot PR below), anything else = breaking or error
-          if [ "$code" != 0 ] && [ "$code" != 10 ]; then exit "$code"; fi
-      - name: Refresh pin and open PR (non-breaking drift only)
-        if: steps.drift.outputs.code == '10'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/craft_contract.py
-          # command-reference.json embeds schemas derived from the pin
-          go build -o /tmp/craft-cli . && /tmp/craft-cli schema > docs/command-reference.json
-          go test ./... && python3 scripts/verify_agent_contract.py /tmp/craft-cli
-          branch=bot/craft-contract-refresh
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B "$branch"
-          sed -i -E "s/(craft-rest-space-openapi.json.*\| )[0-9]{4}-[0-9]{2}-[0-9]{2}(, )/\1$(date -u +%F)\2/" docs/contracts/README.md
-          git add docs/contracts docs/command-reference.json
-          git commit -m 'chore: refresh Craft REST contract pin (non-breaking drift)'
-          git push --force origin "$branch"
-          { printf 'Scheduled drift check found only non-breaking changes (additive, constraint or documentation). Tests pass with the refreshed pin.\n\n'; sed 's/^/    /' drift.txt | head -80; } > body.md
-          if gh pr view "$branch" >/dev/null 2>&1; then gh pr edit "$branch" --body-file body.md
-          else gh pr create --head "$branch" --base main --title 'chore: refresh Craft REST contract pin' --body-file body.md; fi
+          # 0 identical, 10 non-breaking (refreshed at next release), else breaking or error
+          if [ "$code" = 10 ]; then echo '::notice::Non-breaking Craft schema drift; the pin is refreshed at the next release.'; exit 0; fi
+          exit "$code"
