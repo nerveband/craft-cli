@@ -12,6 +12,7 @@ Run the full pre-release check, release pipeline, and post-release verification.
 1. Run `go test ./...` for all tests
 2. Run `go vet ./...` for static analysis
 3. Run `go build -o craft-cli .` to verify the binary builds
+3a. Refresh the Craft REST contract pin: run `python3 scripts/craft_contract.py --check`. Exit 0 means no change. Exit 10 (non-breaking) or 1 (breaking): review the printed diff, update fixtures and code for any breaking change, then run `python3 scripts/craft_contract.py` to refresh `docs/contracts/craft-rest-space-openapi.json`, update its capture date in `docs/contracts/README.md`, rebuild, and regenerate `docs/command-reference.json` (`/tmp/craft-cli schema > docs/command-reference.json`). Record what changed in the commit message.
 4. Verify version in `cmd/root.go` matches the intended release version. Run `python3 scripts/verify_agent_contract.py /tmp/craft-cli`, the pinned CLI Spec validator, and `scripts/verify_cli_schemas.py` (jsonschema required). Regenerate `docs/command-reference.json` from the release binary whenever command contracts or version change.
 
 **API integration verification:**

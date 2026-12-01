@@ -23,7 +23,10 @@ jobs:
       - run: python3 -m pip install jsonschema==4.26.0
       - run: python3 scripts/validate_clispec.py
       - run: python3 scripts/verify_cli_schemas.py /tmp/craft-cli
+      - run: python3 scripts/test_craft_contract.py
   upstream-drift:
+    # Weekly breakage alarm. Fails only when Craft breaks something craft-cli uses.
+    # The pin is refreshed at release time (prompts/release.md), not here.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -31,4 +34,21 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
-      - run: python3 scripts/craft_contract.py --check
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Live read-only smoke test (public test endpoint)
+        run: go test ./internal/api -run '^TestLiveRESTRead$' -count=1 -v
+        env:
+          CRAFT_LIVE_TESTS: '1'
+          CRAFT_LIVE_REST_URL: https://connect.craft.do/links/HHRuPxZZTJ6/api/v1
+      - name: Classify schema drift (fails on breaking changes only)
+        run: |
+          set +e
+          python3 scripts/craft_contract.py --check > drift.txt
+          code=$?
+          cat drift.txt
+          { echo '```'; head -60 drift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # 0 identical, 10 non-breaking (refreshed at next release), else breaking or error
+          if [ "$code" = 10 ]; then echo '::notice::Non-breaking Craft schema drift; the pin is refreshed at the next release.'; exit 0; fi
+          exit "$code"
