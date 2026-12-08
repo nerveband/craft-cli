@@ -973,7 +973,7 @@
                                     },
                                     {
                                       "type": "string",
-                                      "pattern": "^washi\\([^)]+\\)$"
+                                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                     }
                                   ]
                                 },
@@ -1408,6 +1408,78 @@
                           "title": "Collection Item Block",
                           "type": "object",
                           "properties": {
+                            "styling": {
+                              "type": "object",
+                              "properties": {
+                                "coverImage": {
+                                  "description": "Cover image displayed at the top of the page.",
+                                  "title": "Cover Image",
+                                  "type": "object",
+                                  "properties": {
+                                    "url": {
+                                      "title": "URL",
+                                      "description": "The URL of the cover image.",
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "aspectRatio": {
+                                      "title": "Aspect Ratio",
+                                      "description": "The aspect ratio of the cover image.",
+                                      "type": "number"
+                                    },
+                                    "backgroundColor": {
+                                      "title": "Background Color",
+                                      "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                      "type": "string"
+                                    },
+                                    "width": {
+                                      "title": "Width",
+                                      "description": "The width of the cover image in pixels.",
+                                      "type": "number"
+                                    },
+                                    "hasTransparency": {
+                                      "title": "Has Transparency",
+                                      "description": "Whether the cover image has transparency.",
+                                      "type": "boolean"
+                                    },
+                                    "unsplashAttribution": {
+                                      "title": "Unsplash Attribution",
+                                      "description": "Attribution text for Unsplash-sourced cover images.",
+                                      "type": "string"
+                                    },
+                                    "cropMask": {
+                                      "title": "Crop Mask",
+                                      "description": "Crop region for the cover image.",
+                                      "type": "object",
+                                      "properties": {
+                                        "x": {
+                                          "description": "X offset of the crop region (0-1 normalized).",
+                                          "type": "number"
+                                        },
+                                        "y": {
+                                          "description": "Y offset of the crop region (0-1 normalized).",
+                                          "type": "number"
+                                        },
+                                        "width": {
+                                          "description": "Width of the crop region (0-1 normalized).",
+                                          "type": "number"
+                                        },
+                                        "height": {
+                                          "description": "Height of the crop region (0-1 normalized).",
+                                          "type": "number"
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "url"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            },
                             "type": {
                               "title": "Type",
                               "type": "string",
@@ -3593,6 +3665,120 @@
                               "title": "Block ID",
                               "type": "string"
                             },
+                            "tableFormatting": {
+                              "minProperties": 1,
+                              "type": "object",
+                              "properties": {
+                                "headerRow": {
+                                  "description": "Style the first row as a header.",
+                                  "type": "boolean"
+                                },
+                                "headerColumn": {
+                                  "description": "Style the first column as a header.",
+                                  "type": "boolean"
+                                },
+                                "alternatingRowColor": {
+                                  "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                },
+                                "clearCellFills": {
+                                  "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                  "type": "object",
+                                  "properties": {
+                                    "rows": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "columns": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "rows",
+                                    "columns"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "cells": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "row": {
+                                        "description": "1-based row within the table. The first row is 1, including a header row.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "column": {
+                                        "description": "1-based column within the table. The first column is 1, including a header column.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "backgroundColor": {
+                                        "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                      }
+                                    },
+                                    "required": [
+                                      "row",
+                                      "column",
+                                      "backgroundColor"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "columns": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "column": {
+                                        "description": "1-based column within the table. The first column is 1, including a header column.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "width": {
+                                        "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                      }
+                                    },
+                                    "required": [
+                                      "column",
+                                      "width"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "rowIds": {
+                              "description": "Read-only native row IDs in the same display order as rows.",
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
                             "markdown": {
                               "title": "Markdown",
                               "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -5242,7 +5428,7 @@
                                 },
                                 {
                                   "type": "string",
-                                  "pattern": "^washi\\([^)]+\\)$"
+                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                 }
                               ]
                             },
@@ -5707,7 +5893,7 @@
       },
       "post": {
         "summary": "Insert Blocks",
-        "description": "Insert content into any document in the space. Content can be provided as structured JSON blocks. Use position parameter to specify where to insert (via parent blockId, sibling blockId, or daily-note date). Returns the inserted blocks with their assigned block IDs for later reference. Image URLs must be accessible and point to supported images at least 100 \u00d7 100 pixels.",
+        "description": "Insert content into any document in the space. Send `Content-Type: application/json` with a `position` object and either a `markdown` string or a `blocks` array in the request body. Use pageId to insert inside a parent, siblingId to insert before or after a block, or date to target a daily note. Returns the inserted blocks with their assigned block IDs for later reference. Image URLs must be accessible and point to supported images at least 100 \u00d7 100 pixels.",
         "tags": [
           "Blocks"
         ],
@@ -6223,7 +6409,7 @@
                                         },
                                         {
                                           "type": "string",
-                                          "pattern": "^washi\\([^)]+\\)$"
+                                          "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                         }
                                       ]
                                     },
@@ -7242,7 +7428,7 @@
                                     },
                                     {
                                       "type": "string",
-                                      "pattern": "^washi\\([^)]+\\)$"
+                                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                     }
                                   ]
                                 },
@@ -7530,6 +7716,113 @@
                                   "enum": [
                                     "table"
                                   ]
+                                },
+                                "tableFormatting": {
+                                  "minProperties": 1,
+                                  "type": "object",
+                                  "properties": {
+                                    "headerRow": {
+                                      "description": "Style the first row as a header.",
+                                      "type": "boolean"
+                                    },
+                                    "headerColumn": {
+                                      "description": "Style the first column as a header.",
+                                      "type": "boolean"
+                                    },
+                                    "alternatingRowColor": {
+                                      "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                    },
+                                    "clearCellFills": {
+                                      "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                      "type": "object",
+                                      "properties": {
+                                        "rows": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "columns": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 9007199254740991
+                                        }
+                                      },
+                                      "required": [
+                                        "rows",
+                                        "columns"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "cells": {
+                                      "minItems": 1,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "row": {
+                                            "description": "1-based row within the table. The first row is 1, including a header row.",
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "column": {
+                                            "description": "1-based column within the table. The first column is 1, including a header column.",
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "backgroundColor": {
+                                            "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                          }
+                                        },
+                                        "required": [
+                                          "row",
+                                          "column",
+                                          "backgroundColor"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "columns": {
+                                      "minItems": 1,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "column": {
+                                            "description": "1-based column within the table. The first column is 1, including a header column.",
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "width": {
+                                            "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                          }
+                                        },
+                                        "required": [
+                                          "column",
+                                          "width"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "additionalProperties": false
                                 },
                                 "markdown": {
                                   "title": "Markdown",
@@ -8862,7 +9155,7 @@
                     "properties": {
                       "markdown": {
                         "title": "Markdown",
-                        "description": "The markdown content to insert, which will be converted to a flat list of blocks at insert position. Separate each paragraph and heading with two newlines. Separate each list item with one newline. The first item in any list cannot be empty. \nCraft-specific tokens are HTML tags.: \n - `<callout></callout>` for callouts. Can be used to wrap multiple paragraphs/images/etc.\n - `<caption></caption>` for caption text style. Can be used to wrap a paragraph.\n - `<highlight color=''></highlight>` for highlights - color is optional. Markdown supports inline background highlights in text and table cells: `<highlight color=\"yellow\">text</highlight>`. Custom highlights use `<highlight color=\"#123456\" colorDark=\"#abcdef\">text</highlight>`; omit dark to use light in both modes. Reads retain legacy names; custom colors use both attributes. Pair input remains accepted (light hex, then dark hex); do not combine pairs with colorDark, including in gradient stops. Gradients color the text rather than its background; clients may render a solid fallback. Use `#start;#end;g` per appearance; a dark gradient requires a light gradient. Inline text-color markup is not supported; use block color for whole-block text. Use adjacent, not nested, `<highlight>` spans for different colors; keep spaces inside spans, e.g. `<highlight color=\"yellow\">Keep </highlight><highlight color=\"pink\">**bold**</highlight><highlight color=\"yellow\"> word</highlight>`.\n - `<page><pageTitle>Title</pageTitle><content>Content</content></page>` for nested page/card structures - where title supports inline formatting, pages can be nested, and content accepts same markdown as top level markdown. Supports `<page textStyle='card' cardLayout='small|square|...'>` for card styled page blocks.\n\nSpecial link formats:\n - `[text](block://blockId)` for block links - links to specific blocks by their ID\n - `[text](date://YYYY-MM-DD)` for date links - links to daily notes by date",
+                        "description": "The Markdown body is inserted as a flat list of blocks. Use a blank line between paragraphs, headings and tables. Put each list item, table row or indented toggle child on its own line. The first item in any list cannot be empty.\nCraft-specific tokens are HTML tags.: \n - `<callout></callout>` for callouts. Can be used to wrap multiple paragraphs/images/etc.\n - `<caption></caption>` for caption text style. Can be used to wrap a paragraph.\n - `<highlight color=''></highlight>` for highlights - color is optional. Markdown supports inline background highlights in text and table cells: `<highlight color=\"yellow\">text</highlight>`. Custom highlights use `<highlight color=\"#123456\" colorDark=\"#abcdef\">text</highlight>`; omit dark to use light in both modes. Reads retain legacy names; custom colors use both attributes. Pair input remains accepted (light hex, then dark hex); do not combine pairs with colorDark, including in gradient stops. Gradients color the text rather than its background; clients may render a solid fallback. Use `#start;#end;g` per appearance; a dark gradient requires a light gradient. Inline text-color markup is not supported; use block color for whole-block text. Use adjacent, not nested, `<highlight>` spans for different colors; keep spaces inside spans, e.g. `<highlight color=\"yellow\">Keep </highlight><highlight color=\"pink\">**bold**</highlight><highlight color=\"yellow\"> word</highlight>`.\n - `<page><pageTitle>Title</pageTitle><content>Content</content></page>` for nested page/card structures - where title supports inline formatting, pages can be nested, and content accepts same markdown as top level markdown. Supports `<page textStyle='card' cardLayout='small|square|...'>` for card styled page blocks.\n\nSpecial link formats:\n - `[text](block://blockId)` for block links - links to specific blocks by their ID\n - `[text](date://YYYY-MM-DD)` for date links - links to daily notes by date",
                         "type": "string",
                         "examples": [
                           "# Hello World\n\nThis is a **markdown** example."
@@ -9848,7 +10141,7 @@
                                           },
                                           {
                                             "type": "string",
-                                            "pattern": "^washi\\([^)]+\\)$"
+                                            "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                           }
                                         ]
                                       },
@@ -10283,6 +10576,78 @@
                                 "title": "Collection Item Block",
                                 "type": "object",
                                 "properties": {
+                                  "styling": {
+                                    "type": "object",
+                                    "properties": {
+                                      "coverImage": {
+                                        "description": "Cover image displayed at the top of the page.",
+                                        "title": "Cover Image",
+                                        "type": "object",
+                                        "properties": {
+                                          "url": {
+                                            "title": "URL",
+                                            "description": "The URL of the cover image.",
+                                            "type": "string",
+                                            "format": "uri"
+                                          },
+                                          "aspectRatio": {
+                                            "title": "Aspect Ratio",
+                                            "description": "The aspect ratio of the cover image.",
+                                            "type": "number"
+                                          },
+                                          "backgroundColor": {
+                                            "title": "Background Color",
+                                            "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                            "type": "string"
+                                          },
+                                          "width": {
+                                            "title": "Width",
+                                            "description": "The width of the cover image in pixels.",
+                                            "type": "number"
+                                          },
+                                          "hasTransparency": {
+                                            "title": "Has Transparency",
+                                            "description": "Whether the cover image has transparency.",
+                                            "type": "boolean"
+                                          },
+                                          "unsplashAttribution": {
+                                            "title": "Unsplash Attribution",
+                                            "description": "Attribution text for Unsplash-sourced cover images.",
+                                            "type": "string"
+                                          },
+                                          "cropMask": {
+                                            "title": "Crop Mask",
+                                            "description": "Crop region for the cover image.",
+                                            "type": "object",
+                                            "properties": {
+                                              "x": {
+                                                "description": "X offset of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "y": {
+                                                "description": "Y offset of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "width": {
+                                                "description": "Width of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "height": {
+                                                "description": "Height of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "url"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  },
                                   "type": {
                                     "title": "Type",
                                     "type": "string",
@@ -12468,6 +12833,120 @@
                                     "title": "Block ID",
                                     "type": "string"
                                   },
+                                  "tableFormatting": {
+                                    "minProperties": 1,
+                                    "type": "object",
+                                    "properties": {
+                                      "headerRow": {
+                                        "description": "Style the first row as a header.",
+                                        "type": "boolean"
+                                      },
+                                      "headerColumn": {
+                                        "description": "Style the first column as a header.",
+                                        "type": "boolean"
+                                      },
+                                      "alternatingRowColor": {
+                                        "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                      },
+                                      "clearCellFills": {
+                                        "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                        "type": "object",
+                                        "properties": {
+                                          "rows": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "columns": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "rows",
+                                          "columns"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "cells": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "row": {
+                                              "description": "1-based row within the table. The first row is 1, including a header row.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "column": {
+                                              "description": "1-based column within the table. The first column is 1, including a header column.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "backgroundColor": {
+                                              "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            }
+                                          },
+                                          "required": [
+                                            "row",
+                                            "column",
+                                            "backgroundColor"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "columns": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "column": {
+                                              "description": "1-based column within the table. The first column is 1, including a header column.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "width": {
+                                              "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                            }
+                                          },
+                                          "required": [
+                                            "column",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  },
+                                  "rowIds": {
+                                    "description": "Read-only native row IDs in the same display order as rows.",
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
                                   "markdown": {
                                     "title": "Markdown",
                                     "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -14117,7 +14596,7 @@
                                       },
                                       {
                                         "type": "string",
-                                        "pattern": "^washi\\([^)]+\\)$"
+                                        "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                       }
                                     ]
                                   },
@@ -14580,13 +15059,9 @@
                               "type": "string"
                             },
                             "styling": {
-                              "description": "Visual styling properties of the page (cover image, colors, fonts, etc.).",
-                              "title": "Page Styling",
                               "type": "object",
                               "properties": {
                                 "coverImage": {
-                                  "description": "Cover image displayed at the top of the page.",
-                                  "title": "Cover Image",
                                   "type": "object",
                                   "properties": {
                                     "url": {
@@ -14643,10 +15118,7 @@
                                         }
                                       }
                                     }
-                                  },
-                                  "required": [
-                                    "url"
-                                  ]
+                                  }
                                 },
                                 "pageWidth": {
                                   "title": "Page Width",
@@ -14709,7 +15181,7 @@
                                     },
                                     {
                                       "type": "string",
-                                      "pattern": "^washi\\([^)]+\\)$"
+                                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                     }
                                   ]
                                 },
@@ -15492,7 +15964,7 @@
                                     },
                                     {
                                       "type": "string",
-                                      "pattern": "^washi\\([^)]+\\)$"
+                                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                     }
                                   ]
                                 },
@@ -17291,6 +17763,128 @@
                           "additionalProperties": false
                         },
                         {
+                          "title": "Table Formatting Update",
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "title": "Block ID",
+                              "type": "string"
+                            },
+                            "tableFormatting": {
+                              "minProperties": 1,
+                              "type": "object",
+                              "properties": {
+                                "headerRow": {
+                                  "description": "Style the first row as a header.",
+                                  "type": "boolean"
+                                },
+                                "headerColumn": {
+                                  "description": "Style the first column as a header.",
+                                  "type": "boolean"
+                                },
+                                "alternatingRowColor": {
+                                  "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                },
+                                "clearCellFills": {
+                                  "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                  "type": "object",
+                                  "properties": {
+                                    "rows": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "columns": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "rows",
+                                    "columns"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "cells": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "row": {
+                                        "description": "1-based row within the table. The first row is 1, including a header row.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "column": {
+                                        "description": "1-based column within the table. The first column is 1, including a header column.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "backgroundColor": {
+                                        "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                      }
+                                    },
+                                    "required": [
+                                      "row",
+                                      "column",
+                                      "backgroundColor"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "columns": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "column": {
+                                        "description": "1-based column within the table. The first column is 1, including a header column.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "width": {
+                                        "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                      }
+                                    },
+                                    "required": [
+                                      "column",
+                                      "width"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "tableFormatting"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
                           "title": "Collection Block Update",
                           "type": "object",
                           "properties": {
@@ -18235,7 +18829,7 @@
                                 },
                                 {
                                   "type": "string",
-                                  "pattern": "^washi\\([^)]+\\)$"
+                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                 }
                               ]
                             },
@@ -18638,7 +19232,7 @@
                                     },
                                     {
                                       "type": "string",
-                                      "pattern": "^washi\\([^)]+\\)$"
+                                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                     }
                                   ]
                                 },
@@ -18682,6 +19276,45 @@
                 ]
               },
               "examples": {
+                "editTableMarkdown": {
+                  "summary": "Edit table content after a read",
+                  "description": "Build the update from the table ID and edited Markdown, including unchanged rows and inline markup. Echoing the read object returns HTTP 400. Omit read-only rowIds and send tableFormatting in a separate update when changing styles.",
+                  "value": {
+                    "blocks": [
+                      {
+                        "id": "5",
+                        "markdown": "| Name | Status |\n| --- | --- |\n| Ada | Ready |"
+                      }
+                    ]
+                  }
+                },
+                "formatTable": {
+                  "summary": "Style the header row, alternate row colours, override one cell and resize a column",
+                  "value": {
+                    "blocks": [
+                      {
+                        "id": "5",
+                        "tableFormatting": {
+                          "headerRow": true,
+                          "alternatingRowColor": "#F0F0F0",
+                          "cells": [
+                            {
+                              "row": 2,
+                              "column": 3,
+                              "backgroundColor": "#FFF2B2"
+                            }
+                          ],
+                          "columns": [
+                            {
+                              "column": 3,
+                              "width": "64.00%"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
                 "updateMultiple": {
                   "summary": "Update multiple text blocks with new content",
                   "value": {
@@ -19567,7 +20200,7 @@
                                           },
                                           {
                                             "type": "string",
-                                            "pattern": "^washi\\([^)]+\\)$"
+                                            "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                           }
                                         ]
                                       },
@@ -20002,6 +20635,78 @@
                                 "title": "Collection Item Block",
                                 "type": "object",
                                 "properties": {
+                                  "styling": {
+                                    "type": "object",
+                                    "properties": {
+                                      "coverImage": {
+                                        "description": "Cover image displayed at the top of the page.",
+                                        "title": "Cover Image",
+                                        "type": "object",
+                                        "properties": {
+                                          "url": {
+                                            "title": "URL",
+                                            "description": "The URL of the cover image.",
+                                            "type": "string",
+                                            "format": "uri"
+                                          },
+                                          "aspectRatio": {
+                                            "title": "Aspect Ratio",
+                                            "description": "The aspect ratio of the cover image.",
+                                            "type": "number"
+                                          },
+                                          "backgroundColor": {
+                                            "title": "Background Color",
+                                            "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                            "type": "string"
+                                          },
+                                          "width": {
+                                            "title": "Width",
+                                            "description": "The width of the cover image in pixels.",
+                                            "type": "number"
+                                          },
+                                          "hasTransparency": {
+                                            "title": "Has Transparency",
+                                            "description": "Whether the cover image has transparency.",
+                                            "type": "boolean"
+                                          },
+                                          "unsplashAttribution": {
+                                            "title": "Unsplash Attribution",
+                                            "description": "Attribution text for Unsplash-sourced cover images.",
+                                            "type": "string"
+                                          },
+                                          "cropMask": {
+                                            "title": "Crop Mask",
+                                            "description": "Crop region for the cover image.",
+                                            "type": "object",
+                                            "properties": {
+                                              "x": {
+                                                "description": "X offset of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "y": {
+                                                "description": "Y offset of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "width": {
+                                                "description": "Width of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              },
+                                              "height": {
+                                                "description": "Height of the crop region (0-1 normalized).",
+                                                "type": "number"
+                                              }
+                                            },
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "url"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  },
                                   "type": {
                                     "title": "Type",
                                     "type": "string",
@@ -22187,6 +22892,120 @@
                                     "title": "Block ID",
                                     "type": "string"
                                   },
+                                  "tableFormatting": {
+                                    "minProperties": 1,
+                                    "type": "object",
+                                    "properties": {
+                                      "headerRow": {
+                                        "description": "Style the first row as a header.",
+                                        "type": "boolean"
+                                      },
+                                      "headerColumn": {
+                                        "description": "Style the first column as a header.",
+                                        "type": "boolean"
+                                      },
+                                      "alternatingRowColor": {
+                                        "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ],
+                                        "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                      },
+                                      "clearCellFills": {
+                                        "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                        "type": "object",
+                                        "properties": {
+                                          "rows": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "columns": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "rows",
+                                          "columns"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "cells": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "row": {
+                                              "description": "1-based row within the table. The first row is 1, including a header row.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "column": {
+                                              "description": "1-based column within the table. The first column is 1, including a header column.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "backgroundColor": {
+                                              "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            }
+                                          },
+                                          "required": [
+                                            "row",
+                                            "column",
+                                            "backgroundColor"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "columns": {
+                                        "minItems": 1,
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "column": {
+                                              "description": "1-based column within the table. The first column is 1, including a header column.",
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 9007199254740991
+                                            },
+                                            "width": {
+                                              "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                            }
+                                          },
+                                          "required": [
+                                            "column",
+                                            "width"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  },
+                                  "rowIds": {
+                                    "description": "Read-only native row IDs in the same display order as rows.",
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
                                   "markdown": {
                                     "title": "Markdown",
                                     "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -23836,7 +24655,7 @@
                                       },
                                       {
                                         "type": "string",
-                                        "pattern": "^washi\\([^)]+\\)$"
+                                        "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                       }
                                     ]
                                   },
@@ -25490,7 +26309,7 @@
                                                 },
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^washi\\([^)]+\\)$"
+                                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                                 }
                                               ]
                                             },
@@ -25925,6 +26744,78 @@
                                       "title": "Collection Item Block",
                                       "type": "object",
                                       "properties": {
+                                        "styling": {
+                                          "type": "object",
+                                          "properties": {
+                                            "coverImage": {
+                                              "description": "Cover image displayed at the top of the page.",
+                                              "title": "Cover Image",
+                                              "type": "object",
+                                              "properties": {
+                                                "url": {
+                                                  "title": "URL",
+                                                  "description": "The URL of the cover image.",
+                                                  "type": "string",
+                                                  "format": "uri"
+                                                },
+                                                "aspectRatio": {
+                                                  "title": "Aspect Ratio",
+                                                  "description": "The aspect ratio of the cover image.",
+                                                  "type": "number"
+                                                },
+                                                "backgroundColor": {
+                                                  "title": "Background Color",
+                                                  "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                                  "type": "string"
+                                                },
+                                                "width": {
+                                                  "title": "Width",
+                                                  "description": "The width of the cover image in pixels.",
+                                                  "type": "number"
+                                                },
+                                                "hasTransparency": {
+                                                  "title": "Has Transparency",
+                                                  "description": "Whether the cover image has transparency.",
+                                                  "type": "boolean"
+                                                },
+                                                "unsplashAttribution": {
+                                                  "title": "Unsplash Attribution",
+                                                  "description": "Attribution text for Unsplash-sourced cover images.",
+                                                  "type": "string"
+                                                },
+                                                "cropMask": {
+                                                  "title": "Crop Mask",
+                                                  "description": "Crop region for the cover image.",
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "x": {
+                                                      "description": "X offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "y": {
+                                                      "description": "Y offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "width": {
+                                                      "description": "Width of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "height": {
+                                                      "description": "Height of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "url"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
                                         "type": {
                                           "title": "Type",
                                           "type": "string",
@@ -28110,6 +29001,120 @@
                                           "title": "Block ID",
                                           "type": "string"
                                         },
+                                        "tableFormatting": {
+                                          "minProperties": 1,
+                                          "type": "object",
+                                          "properties": {
+                                            "headerRow": {
+                                              "description": "Style the first row as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "headerColumn": {
+                                              "description": "Style the first column as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "alternatingRowColor": {
+                                              "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            },
+                                            "clearCellFills": {
+                                              "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                              "type": "object",
+                                              "properties": {
+                                                "rows": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "columns": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "rows",
+                                                "columns"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "cells": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "row": {
+                                                    "description": "1-based row within the table. The first row is 1, including a header row.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "backgroundColor": {
+                                                    "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "row",
+                                                  "column",
+                                                  "backgroundColor"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "columns": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "width": {
+                                                    "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "column",
+                                                  "width"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "rowIds": {
+                                          "description": "Read-only native row IDs in the same display order as rows.",
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
                                         "markdown": {
                                           "title": "Markdown",
                                           "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -29759,7 +30764,7 @@
                                             },
                                             {
                                               "type": "string",
-                                              "pattern": "^washi\\([^)]+\\)$"
+                                              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                             }
                                           ]
                                         },
@@ -31177,7 +32182,7 @@
                                                 },
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^washi\\([^)]+\\)$"
+                                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                                 }
                                               ]
                                             },
@@ -31612,6 +32617,78 @@
                                       "title": "Collection Item Block",
                                       "type": "object",
                                       "properties": {
+                                        "styling": {
+                                          "type": "object",
+                                          "properties": {
+                                            "coverImage": {
+                                              "description": "Cover image displayed at the top of the page.",
+                                              "title": "Cover Image",
+                                              "type": "object",
+                                              "properties": {
+                                                "url": {
+                                                  "title": "URL",
+                                                  "description": "The URL of the cover image.",
+                                                  "type": "string",
+                                                  "format": "uri"
+                                                },
+                                                "aspectRatio": {
+                                                  "title": "Aspect Ratio",
+                                                  "description": "The aspect ratio of the cover image.",
+                                                  "type": "number"
+                                                },
+                                                "backgroundColor": {
+                                                  "title": "Background Color",
+                                                  "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                                  "type": "string"
+                                                },
+                                                "width": {
+                                                  "title": "Width",
+                                                  "description": "The width of the cover image in pixels.",
+                                                  "type": "number"
+                                                },
+                                                "hasTransparency": {
+                                                  "title": "Has Transparency",
+                                                  "description": "Whether the cover image has transparency.",
+                                                  "type": "boolean"
+                                                },
+                                                "unsplashAttribution": {
+                                                  "title": "Unsplash Attribution",
+                                                  "description": "Attribution text for Unsplash-sourced cover images.",
+                                                  "type": "string"
+                                                },
+                                                "cropMask": {
+                                                  "title": "Crop Mask",
+                                                  "description": "Crop region for the cover image.",
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "x": {
+                                                      "description": "X offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "y": {
+                                                      "description": "Y offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "width": {
+                                                      "description": "Width of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "height": {
+                                                      "description": "Height of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "url"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
                                         "type": {
                                           "title": "Type",
                                           "type": "string",
@@ -33797,6 +34874,120 @@
                                           "title": "Block ID",
                                           "type": "string"
                                         },
+                                        "tableFormatting": {
+                                          "minProperties": 1,
+                                          "type": "object",
+                                          "properties": {
+                                            "headerRow": {
+                                              "description": "Style the first row as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "headerColumn": {
+                                              "description": "Style the first column as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "alternatingRowColor": {
+                                              "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            },
+                                            "clearCellFills": {
+                                              "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                              "type": "object",
+                                              "properties": {
+                                                "rows": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "columns": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "rows",
+                                                "columns"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "cells": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "row": {
+                                                    "description": "1-based row within the table. The first row is 1, including a header row.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "backgroundColor": {
+                                                    "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "row",
+                                                  "column",
+                                                  "backgroundColor"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "columns": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "width": {
+                                                    "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "column",
+                                                  "width"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "rowIds": {
+                                          "description": "Read-only native row IDs in the same display order as rows.",
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
                                         "markdown": {
                                           "title": "Markdown",
                                           "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -35446,7 +36637,7 @@
                                             },
                                             {
                                               "type": "string",
-                                              "pattern": "^washi\\([^)]+\\)$"
+                                              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                             }
                                           ]
                                         },
@@ -36853,7 +38044,7 @@
                                                 },
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^washi\\([^)]+\\)$"
+                                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                                 }
                                               ]
                                             },
@@ -37288,6 +38479,78 @@
                                       "title": "Collection Item Block",
                                       "type": "object",
                                       "properties": {
+                                        "styling": {
+                                          "type": "object",
+                                          "properties": {
+                                            "coverImage": {
+                                              "description": "Cover image displayed at the top of the page.",
+                                              "title": "Cover Image",
+                                              "type": "object",
+                                              "properties": {
+                                                "url": {
+                                                  "title": "URL",
+                                                  "description": "The URL of the cover image.",
+                                                  "type": "string",
+                                                  "format": "uri"
+                                                },
+                                                "aspectRatio": {
+                                                  "title": "Aspect Ratio",
+                                                  "description": "The aspect ratio of the cover image.",
+                                                  "type": "number"
+                                                },
+                                                "backgroundColor": {
+                                                  "title": "Background Color",
+                                                  "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                                  "type": "string"
+                                                },
+                                                "width": {
+                                                  "title": "Width",
+                                                  "description": "The width of the cover image in pixels.",
+                                                  "type": "number"
+                                                },
+                                                "hasTransparency": {
+                                                  "title": "Has Transparency",
+                                                  "description": "Whether the cover image has transparency.",
+                                                  "type": "boolean"
+                                                },
+                                                "unsplashAttribution": {
+                                                  "title": "Unsplash Attribution",
+                                                  "description": "Attribution text for Unsplash-sourced cover images.",
+                                                  "type": "string"
+                                                },
+                                                "cropMask": {
+                                                  "title": "Crop Mask",
+                                                  "description": "Crop region for the cover image.",
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "x": {
+                                                      "description": "X offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "y": {
+                                                      "description": "Y offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "width": {
+                                                      "description": "Width of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "height": {
+                                                      "description": "Height of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "url"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
                                         "type": {
                                           "title": "Type",
                                           "type": "string",
@@ -39473,6 +40736,120 @@
                                           "title": "Block ID",
                                           "type": "string"
                                         },
+                                        "tableFormatting": {
+                                          "minProperties": 1,
+                                          "type": "object",
+                                          "properties": {
+                                            "headerRow": {
+                                              "description": "Style the first row as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "headerColumn": {
+                                              "description": "Style the first column as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "alternatingRowColor": {
+                                              "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            },
+                                            "clearCellFills": {
+                                              "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                              "type": "object",
+                                              "properties": {
+                                                "rows": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "columns": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "rows",
+                                                "columns"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "cells": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "row": {
+                                                    "description": "1-based row within the table. The first row is 1, including a header row.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "backgroundColor": {
+                                                    "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "row",
+                                                  "column",
+                                                  "backgroundColor"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "columns": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "width": {
+                                                    "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "column",
+                                                  "width"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "rowIds": {
+                                          "description": "Read-only native row IDs in the same display order as rows.",
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
                                         "markdown": {
                                           "title": "Markdown",
                                           "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -41122,7 +42499,7 @@
                                             },
                                             {
                                               "type": "string",
-                                              "pattern": "^washi\\([^)]+\\)$"
+                                              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                             }
                                           ]
                                         },
@@ -49073,7 +50450,7 @@
                                               },
                                               {
                                                 "type": "string",
-                                                "pattern": "^washi\\([^)]+\\)$"
+                                                "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                               }
                                             ]
                                           },
@@ -49508,6 +50885,78 @@
                                     "title": "Collection Item Block",
                                     "type": "object",
                                     "properties": {
+                                      "styling": {
+                                        "type": "object",
+                                        "properties": {
+                                          "coverImage": {
+                                            "description": "Cover image displayed at the top of the page.",
+                                            "title": "Cover Image",
+                                            "type": "object",
+                                            "properties": {
+                                              "url": {
+                                                "title": "URL",
+                                                "description": "The URL of the cover image.",
+                                                "type": "string",
+                                                "format": "uri"
+                                              },
+                                              "aspectRatio": {
+                                                "title": "Aspect Ratio",
+                                                "description": "The aspect ratio of the cover image.",
+                                                "type": "number"
+                                              },
+                                              "backgroundColor": {
+                                                "title": "Background Color",
+                                                "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                                "type": "string"
+                                              },
+                                              "width": {
+                                                "title": "Width",
+                                                "description": "The width of the cover image in pixels.",
+                                                "type": "number"
+                                              },
+                                              "hasTransparency": {
+                                                "title": "Has Transparency",
+                                                "description": "Whether the cover image has transparency.",
+                                                "type": "boolean"
+                                              },
+                                              "unsplashAttribution": {
+                                                "title": "Unsplash Attribution",
+                                                "description": "Attribution text for Unsplash-sourced cover images.",
+                                                "type": "string"
+                                              },
+                                              "cropMask": {
+                                                "title": "Crop Mask",
+                                                "description": "Crop region for the cover image.",
+                                                "type": "object",
+                                                "properties": {
+                                                  "x": {
+                                                    "description": "X offset of the crop region (0-1 normalized).",
+                                                    "type": "number"
+                                                  },
+                                                  "y": {
+                                                    "description": "Y offset of the crop region (0-1 normalized).",
+                                                    "type": "number"
+                                                  },
+                                                  "width": {
+                                                    "description": "Width of the crop region (0-1 normalized).",
+                                                    "type": "number"
+                                                  },
+                                                  "height": {
+                                                    "description": "Height of the crop region (0-1 normalized).",
+                                                    "type": "number"
+                                                  }
+                                                },
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "required": [
+                                              "url"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      },
                                       "type": {
                                         "title": "Type",
                                         "type": "string",
@@ -51693,6 +53142,120 @@
                                         "title": "Block ID",
                                         "type": "string"
                                       },
+                                      "tableFormatting": {
+                                        "minProperties": 1,
+                                        "type": "object",
+                                        "properties": {
+                                          "headerRow": {
+                                            "description": "Style the first row as a header.",
+                                            "type": "boolean"
+                                          },
+                                          "headerColumn": {
+                                            "description": "Style the first column as a header.",
+                                            "type": "boolean"
+                                          },
+                                          "alternatingRowColor": {
+                                            "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ],
+                                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                          },
+                                          "clearCellFills": {
+                                            "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                            "type": "object",
+                                            "properties": {
+                                              "rows": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "columns": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 9007199254740991
+                                              }
+                                            },
+                                            "required": [
+                                              "rows",
+                                              "columns"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "cells": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "row": {
+                                                  "description": "1-based row within the table. The first row is 1, including a header row.",
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "column": {
+                                                  "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "backgroundColor": {
+                                                  "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                                }
+                                              },
+                                              "required": [
+                                                "row",
+                                                "column",
+                                                "backgroundColor"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "columns": {
+                                            "minItems": 1,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "column": {
+                                                  "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "width": {
+                                                  "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ],
+                                                  "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                                }
+                                              },
+                                              "required": [
+                                                "column",
+                                                "width"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          }
+                                        },
+                                        "additionalProperties": false
+                                      },
+                                      "rowIds": {
+                                        "description": "Read-only native row IDs in the same display order as rows.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
                                       "markdown": {
                                         "title": "Markdown",
                                         "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -53342,7 +54905,7 @@
                                           },
                                           {
                                             "type": "string",
-                                            "pattern": "^washi\\([^)]+\\)$"
+                                            "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                           }
                                         ]
                                       },
@@ -54912,7 +56475,7 @@
                                                 },
                                                 {
                                                   "type": "string",
-                                                  "pattern": "^washi\\([^)]+\\)$"
+                                                  "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                                 }
                                               ]
                                             },
@@ -55347,6 +56910,78 @@
                                       "title": "Collection Item Block",
                                       "type": "object",
                                       "properties": {
+                                        "styling": {
+                                          "type": "object",
+                                          "properties": {
+                                            "coverImage": {
+                                              "description": "Cover image displayed at the top of the page.",
+                                              "title": "Cover Image",
+                                              "type": "object",
+                                              "properties": {
+                                                "url": {
+                                                  "title": "URL",
+                                                  "description": "The URL of the cover image.",
+                                                  "type": "string",
+                                                  "format": "uri"
+                                                },
+                                                "aspectRatio": {
+                                                  "title": "Aspect Ratio",
+                                                  "description": "The aspect ratio of the cover image.",
+                                                  "type": "number"
+                                                },
+                                                "backgroundColor": {
+                                                  "title": "Background Color",
+                                                  "description": "Hex color behind the cover image (e.g. '#1a1a2e').",
+                                                  "type": "string"
+                                                },
+                                                "width": {
+                                                  "title": "Width",
+                                                  "description": "The width of the cover image in pixels.",
+                                                  "type": "number"
+                                                },
+                                                "hasTransparency": {
+                                                  "title": "Has Transparency",
+                                                  "description": "Whether the cover image has transparency.",
+                                                  "type": "boolean"
+                                                },
+                                                "unsplashAttribution": {
+                                                  "title": "Unsplash Attribution",
+                                                  "description": "Attribution text for Unsplash-sourced cover images.",
+                                                  "type": "string"
+                                                },
+                                                "cropMask": {
+                                                  "title": "Crop Mask",
+                                                  "description": "Crop region for the cover image.",
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "x": {
+                                                      "description": "X offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "y": {
+                                                      "description": "Y offset of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "width": {
+                                                      "description": "Width of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    },
+                                                    "height": {
+                                                      "description": "Height of the crop region (0-1 normalized).",
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "url"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
                                         "type": {
                                           "title": "Type",
                                           "type": "string",
@@ -57532,6 +59167,120 @@
                                           "title": "Block ID",
                                           "type": "string"
                                         },
+                                        "tableFormatting": {
+                                          "minProperties": 1,
+                                          "type": "object",
+                                          "properties": {
+                                            "headerRow": {
+                                              "description": "Style the first row as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "headerColumn": {
+                                              "description": "Style the first column as a header.",
+                                              "type": "boolean"
+                                            },
+                                            "alternatingRowColor": {
+                                              "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ],
+                                              "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                            },
+                                            "clearCellFills": {
+                                              "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                                              "type": "object",
+                                              "properties": {
+                                                "rows": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                "columns": {
+                                                  "type": "integer",
+                                                  "minimum": 1,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "rows",
+                                                "columns"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "cells": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "row": {
+                                                    "description": "1-based row within the table. The first row is 1, including a header row.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "backgroundColor": {
+                                                    "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "row",
+                                                  "column",
+                                                  "backgroundColor"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "columns": {
+                                              "minItems": 1,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "column": {
+                                                    "description": "1-based column within the table. The first column is 1, including a header column.",
+                                                    "type": "integer",
+                                                    "minimum": 1,
+                                                    "maximum": 9007199254740991
+                                                  },
+                                                  "width": {
+                                                    "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                                                    "type": [
+                                                      "string",
+                                                      "null"
+                                                    ],
+                                                    "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "column",
+                                                  "width"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "additionalProperties": false
+                                        },
+                                        "rowIds": {
+                                          "description": "Read-only native row IDs in the same display order as rows.",
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
                                         "markdown": {
                                           "title": "Markdown",
                                           "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
@@ -59181,7 +60930,7 @@
                                             },
                                             {
                                               "type": "string",
-                                              "pattern": "^washi\\([^)]+\\)$"
+                                              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                                             }
                                           ]
                                         },
@@ -62527,7 +64276,7 @@
                       },
                       {
                         "type": "string",
-                        "pattern": "^washi\\([^)]+\\)$"
+                        "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                       }
                     ]
                   },
@@ -63546,7 +65295,7 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^washi\\([^)]+\\)$"
+                    "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$"
                   }
                 ]
               },
@@ -63834,6 +65583,113 @@
                 "enum": [
                   "table"
                 ]
+              },
+              "tableFormatting": {
+                "minProperties": 1,
+                "type": "object",
+                "properties": {
+                  "headerRow": {
+                    "description": "Style the first row as a header.",
+                    "type": "boolean"
+                  },
+                  "headerColumn": {
+                    "description": "Style the first column as a header.",
+                    "type": "boolean"
+                  },
+                  "alternatingRowColor": {
+                    "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                  },
+                  "clearCellFills": {
+                    "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "columns": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "columns"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "cells": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "row": {
+                          "description": "1-based row within the table. The first row is 1, including a header row.",
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "column": {
+                          "description": "1-based column within the table. The first column is 1, including a header column.",
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "backgroundColor": {
+                          "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$"
+                        }
+                      },
+                      "required": [
+                        "row",
+                        "column",
+                        "backgroundColor"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "columns": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "column": {
+                          "description": "1-based column within the table. The first column is 1, including a header column.",
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "width": {
+                          "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$"
+                        }
+                      },
+                      "required": [
+                        "column",
+                        "width"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
               },
               "markdown": {
                 "title": "Markdown",

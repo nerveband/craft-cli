@@ -461,7 +461,7 @@
       "mutating": true,
       "name": "blocks add",
       "stdout_schema": {
-        "$ref": "#/extensions/contract_definitions/s28c5a8227c5ff57e"
+        "$ref": "#/extensions/contract_definitions/sbd86fd46e2178030"
       }
     },
     {
@@ -1207,7 +1207,7 @@
       "mutating": true,
       "name": "blocks update",
       "stdout_schema": {
-        "$ref": "#/extensions/contract_definitions/s3904184ed6906ac1"
+        "$ref": "#/extensions/contract_definitions/sc662406e120195e6"
       }
     },
     {
@@ -1535,7 +1535,7 @@
       "mutating": true,
       "name": "collections add",
       "stdout_schema": {
-        "$ref": "#/extensions/contract_definitions/s3eba4612ba025465"
+        "$ref": "#/extensions/contract_definitions/s2df0110b3ec4a7f8"
       }
     },
     {
@@ -2095,7 +2095,7 @@
       "mutating": true,
       "name": "collections update",
       "stdout_schema": {
-        "$ref": "#/extensions/contract_definitions/s303c417253f4c33e"
+        "$ref": "#/extensions/contract_definitions/s694e53d333115df1"
       }
     },
     {
@@ -9162,57 +9162,6 @@
           "x-default": "false"
         }
       },
-      "s07491f465457ce83": {
-        "properties": {
-          "operations": {
-            "items": {
-              "additionalProperties": false,
-              "description": "Response containing an array of blocks",
-              "properties": {
-                "items": {
-                  "description": "Array of blocks",
-                  "items": {
-                    "allOf": [
-                      {
-                        "$ref": "#/extensions/contract_definitions/s7b99226ba6c88527"
-                      },
-                      {
-                        "additionalProperties": {},
-                        "properties": {
-                          "color": {
-                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                            "type": "string"
-                          },
-                          "colorDark": {
-                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                            "type": "string"
-                          }
-                        },
-                        "type": "object"
-                      }
-                    ],
-                    "title": "Block Response"
-                  },
-                  "title": "Blocks",
-                  "type": "array"
-                }
-              },
-              "required": [
-                "items"
-              ],
-              "title": "Blocks Array Response",
-              "type": "object",
-              "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-              "x-craft-operation": "PUT /blocks"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "operations"
-        ],
-        "type": "object"
-      },
       "s086cd41d1770d479": {
         "api-key": {
           "description": "API key for authentication (overrides config)",
@@ -10123,56 +10072,72 @@
           "x-default": "false"
         }
       },
-      "s0d56301ed06ce7b5": {
+      "s0dc6946d147ae57f": {
+        "content": {
+          "description": "Content of the collection item block's page. Array of blocks. Follows the same block schema.",
+          "items": {},
+          "type": "array"
+        },
+        "id": {
+          "title": "Block ID",
+          "type": "string"
+        },
+        "markdown": {
+          "description": "The title of the collection item",
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
+          },
+          "required": [
+            "lastModifiedAt",
+            "createdAt",
+            "lastModifiedBy",
+            "createdBy",
+            "clickableLink"
+          ],
+          "title": "Block Metadata",
+          "type": "object"
+        },
         "properties": {
-          "operations": {
-            "items": {
+          "additionalProperties": {},
+          "description": "The properties of the block.",
+          "title": "Properties",
+          "type": "object"
+        },
+        "styling": {
+          "additionalProperties": false,
+          "properties": {
+            "coverImage": {
               "additionalProperties": false,
-              "description": "Response containing an array of blocks",
+              "description": "Cover image displayed at the top of the page.",
               "properties": {
-                "items": {
-                  "description": "Array of blocks",
-                  "items": {
-                    "allOf": [
-                      {
-                        "$ref": "#/extensions/contract_definitions/s7b99226ba6c88527"
-                      },
-                      {
-                        "additionalProperties": {},
-                        "properties": {
-                          "color": {
-                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                            "type": "string"
-                          },
-                          "colorDark": {
-                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                            "type": "string"
-                          }
-                        },
-                        "type": "object"
-                      }
-                    ],
-                    "title": "Block Response"
-                  },
-                  "title": "Blocks",
-                  "type": "array"
-                }
+                "$ref": "#/extensions/contract_definitions/s8e95ca512382464d"
               },
               "required": [
-                "items"
+                "url"
               ],
-              "title": "Blocks Array Response",
-              "type": "object",
-              "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-              "x-craft-operation": "POST /blocks"
-            },
-            "type": "array"
-          }
+              "title": "Cover Image",
+              "type": "object"
+            }
+          },
+          "type": "object"
         },
-        "required": [
-          "operations"
-        ],
-        "type": "object"
+        "title": {
+          "description": "The title of the block.",
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "collectionItem"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
       },
       "s0e49d20ea4dda59d": {
         "properties": {
@@ -13488,206 +13453,6 @@
           "type": "object"
         }
       },
-      "s270ff98ef90cf4a1": {
-        "backdrop": {
-          "description": "The backdrop behind the page paper. Serialized JSON with type: 'solid', 'gradient', 'image', 'pattern', or 'none'.",
-          "title": "Backdrop",
-          "type": "string"
-        },
-        "backgroundColor": {
-          "description": "Solid page-paper color: '#lightHex #darkHex' or one hex for both modes. Gradient paper is not exposed here; omit this field to preserve it.",
-          "title": "Background Color",
-          "type": "string"
-        },
-        "coverImage": {
-          "additionalProperties": false,
-          "description": "Cover image displayed at the top of the page.",
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s8e95ca512382464d"
-          },
-          "required": [
-            "url"
-          ],
-          "title": "Cover Image",
-          "type": "object"
-        },
-        "fontFamily": {
-          "anyOf": [
-            {
-              "enum": [
-                "system",
-                "system-serif",
-                "system-rounded",
-                "system-mono"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "system",
-                "system-serif",
-                "system-rounded",
-                "system-mono"
-              ],
-              "type": "string"
-            }
-          ],
-          "description": "The font family used on the page. Accepts canonical values ('system', 'system-serif', 'system-rounded', 'system-mono') and legacy aliases ('sans-serif', 'serif', 'rounded', 'mono').",
-          "title": "Font Family"
-        },
-        "pageWidth": {
-          "description": "The page width type. Controls page content width.",
-          "title": "Page Width",
-          "type": "string"
-        },
-        "separatorStyle": {
-          "anyOf": [
-            {
-              "enum": [
-                "line",
-                "doodle",
-                "washi"
-              ],
-              "type": "string"
-            },
-            {
-              "pattern": "^washi\\([^)]+\\)$",
-              "type": "string"
-            }
-          ]
-        },
-        "textColor": {
-          "description": "The default text color on the page. Appearance-aware format: '#lightHex #darkHex' (e.g. '#1F2225 #F4F4F4') or single hex for both modes.",
-          "title": "Text Color",
-          "type": "string"
-        },
-        "themeColor": {
-          "description": "The accent/theme color of the page (hex color).",
-          "title": "Theme Color",
-          "type": "string"
-        },
-        "themeId": {
-          "description": "The theme identifier applied to the page (e.g. 'default').",
-          "title": "Theme ID",
-          "type": "string"
-        }
-      },
-      "s28c5a8227c5ff57e": {
-        "anyOf": [
-          {
-            "additionalProperties": false,
-            "description": "Response containing an array of blocks",
-            "properties": {
-              "items": {
-                "description": "Array of blocks",
-                "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/extensions/contract_definitions/s7b99226ba6c88527"
-                    },
-                    {
-                      "additionalProperties": {},
-                      "properties": {
-                        "color": {
-                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                          "type": "string"
-                        },
-                        "colorDark": {
-                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                          "type": "string"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ],
-                  "title": "Block Response"
-                },
-                "title": "Blocks",
-                "type": "array"
-              }
-            },
-            "required": [
-              "items"
-            ],
-            "title": "Blocks Array Response",
-            "type": "object",
-            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-            "x-craft-operation": "POST /blocks"
-          },
-          {
-            "$ref": "#/extensions/contract_definitions/s0d56301ed06ce7b5"
-          }
-        ],
-        "x-craft-command": "blocks add",
-        "x-craft-output-variants": {
-          "count": {
-            "properties": {
-              "count": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "count"
-            ],
-            "type": "object"
-          },
-          "dry_run": {
-            "properties": {
-              "action": {
-                "type": "string"
-              },
-              "dry_run": {
-                "const": true
-              },
-              "target": {
-                "type": "object"
-              },
-              "validated": {
-                "const": "local"
-              }
-            },
-            "required": [
-              "dry_run",
-              "validated",
-              "action",
-              "target"
-            ],
-            "type": "object"
-          },
-          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
-        },
-        "x-craft-provenance": {
-          "properties": {
-            "age_seconds": {
-              "type": "integer"
-            },
-            "backend": {
-              "type": "string"
-            },
-            "scope": {
-              "enum": [
-                "local",
-                "remote"
-              ]
-            },
-            "snapshot_at": {
-              "type": "string"
-            },
-            "source": {
-              "enum": [
-                "local",
-                "live"
-              ]
-            }
-          },
-          "required": [
-            "scope",
-            "source",
-            "backend"
-          ],
-          "type": "object"
-        }
-      },
       "s29686527c3cabf19": {
         "properties": {
           "args": {
@@ -14170,11 +13935,99 @@
           "x-default": "false"
         }
       },
-      "s2fd6700c089e95e8": {
-        "contentMediaType": "text/plain",
-        "description": "Human or shell text output; this command has a text stream contract",
-        "type": "string",
-        "x-craft-command": "completion",
+      "s2df0110b3ec4a7f8": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Response for adding collection items",
+            "examples": [
+              {
+                "items": [
+                  {
+                    "properties": {},
+                    "title": "Title 1"
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "items": {
+                "description": "Array of successfully added items",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "$ref": "#/extensions/contract_definitions/sd9430bd061b47ade"
+                  },
+                  "required": [
+                    "title",
+                    "properties"
+                  ],
+                  "type": "object"
+                },
+                "title": "Successfully Added Items",
+                "type": "array"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "title": "Collection Add Response",
+            "type": "object",
+            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+            "x-craft-operation": "POST /collections/{collectionId}/items"
+          },
+          {
+            "properties": {
+              "operations": {
+                "items": {
+                  "additionalProperties": false,
+                  "description": "Response for adding collection items",
+                  "examples": [
+                    {
+                      "items": [
+                        {
+                          "properties": {},
+                          "title": "Title 1"
+                        }
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "items": {
+                      "description": "Array of successfully added items",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "$ref": "#/extensions/contract_definitions/sd9430bd061b47ade"
+                        },
+                        "required": [
+                          "title",
+                          "properties"
+                        ],
+                        "type": "object"
+                      },
+                      "title": "Successfully Added Items",
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "title": "Collection Add Response",
+                  "type": "object",
+                  "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+                  "x-craft-operation": "POST /collections/{collectionId}/items"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "operations"
+            ],
+            "type": "object"
+          }
+        ],
+        "x-craft-command": "collections add",
         "x-craft-output-variants": {
           "count": {
             "properties": {
@@ -14244,99 +14097,11 @@
           "type": "object"
         }
       },
-      "s303c417253f4c33e": {
-        "anyOf": [
-          {
-            "additionalProperties": false,
-            "description": "Response for updating collection items",
-            "examples": [
-              {
-                "items": [
-                  {
-                    "properties": {},
-                    "title": "Title 1"
-                  }
-                ]
-              }
-            ],
-            "properties": {
-              "items": {
-                "description": "Array of successfully updated items",
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "$ref": "#/extensions/contract_definitions/s387371761619cf27"
-                  },
-                  "required": [
-                    "title",
-                    "properties"
-                  ],
-                  "type": "object"
-                },
-                "title": "Successfully Updated Items",
-                "type": "array"
-              }
-            },
-            "required": [
-              "items"
-            ],
-            "title": "Collection Update Response",
-            "type": "object",
-            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-            "x-craft-operation": "PUT /collections/{collectionId}/items"
-          },
-          {
-            "properties": {
-              "operations": {
-                "items": {
-                  "additionalProperties": false,
-                  "description": "Response for updating collection items",
-                  "examples": [
-                    {
-                      "items": [
-                        {
-                          "properties": {},
-                          "title": "Title 1"
-                        }
-                      ]
-                    }
-                  ],
-                  "properties": {
-                    "items": {
-                      "description": "Array of successfully updated items",
-                      "items": {
-                        "additionalProperties": false,
-                        "properties": {
-                          "$ref": "#/extensions/contract_definitions/s387371761619cf27"
-                        },
-                        "required": [
-                          "title",
-                          "properties"
-                        ],
-                        "type": "object"
-                      },
-                      "title": "Successfully Updated Items",
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "items"
-                  ],
-                  "title": "Collection Update Response",
-                  "type": "object",
-                  "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-                  "x-craft-operation": "PUT /collections/{collectionId}/items"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "operations"
-            ],
-            "type": "object"
-          }
-        ],
-        "x-craft-command": "collections update",
+      "s2fd6700c089e95e8": {
+        "contentMediaType": "text/plain",
+        "description": "Human or shell text output; this command has a text stream contract",
+        "type": "string",
+        "x-craft-command": "completion",
         "x-craft-output-variants": {
           "count": {
             "properties": {
@@ -15717,171 +15482,6 @@
           "type": "object"
         }
       },
-      "s387371761619cf27": {
-        "content": {
-          "description": "Array of blocks representing the item's page content. Follows the same block schema as /blocks endpoint.",
-          "items": {
-            "allOf": [
-              {
-                "$ref": "#/extensions/contract_definitions/s7b99226ba6c88527"
-              },
-              {
-                "additionalProperties": {},
-                "properties": {
-                  "color": {
-                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                    "type": "string"
-                  },
-                  "colorDark": {
-                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                    "type": "string"
-                  }
-                },
-                "type": "object"
-              }
-            ],
-            "title": "Block Response"
-          },
-          "title": "Content",
-          "type": "array"
-        },
-        "id": {
-          "description": "The unique identifier of the collection item.",
-          "title": "Item ID",
-          "type": "string"
-        },
-        "properties": {
-          "additionalProperties": false,
-          "description": "Properties of the Collection.",
-          "examples": [
-            {}
-          ],
-          "properties": {},
-          "title": "Properties",
-          "type": "object"
-        },
-        "title": {
-          "description": "Title of the item.",
-          "title": "Title",
-          "type": "string"
-        }
-      },
-      "s3904184ed6906ac1": {
-        "anyOf": [
-          {
-            "additionalProperties": false,
-            "description": "Response containing an array of blocks",
-            "properties": {
-              "items": {
-                "description": "Array of blocks",
-                "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/extensions/contract_definitions/s7b99226ba6c88527"
-                    },
-                    {
-                      "additionalProperties": {},
-                      "properties": {
-                        "color": {
-                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                          "type": "string"
-                        },
-                        "colorDark": {
-                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-                          "type": "string"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ],
-                  "title": "Block Response"
-                },
-                "title": "Blocks",
-                "type": "array"
-              }
-            },
-            "required": [
-              "items"
-            ],
-            "title": "Blocks Array Response",
-            "type": "object",
-            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-            "x-craft-operation": "PUT /blocks"
-          },
-          {
-            "$ref": "#/extensions/contract_definitions/s07491f465457ce83"
-          }
-        ],
-        "x-craft-command": "blocks update",
-        "x-craft-output-variants": {
-          "count": {
-            "properties": {
-              "count": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "count"
-            ],
-            "type": "object"
-          },
-          "dry_run": {
-            "properties": {
-              "action": {
-                "type": "string"
-              },
-              "dry_run": {
-                "const": true
-              },
-              "target": {
-                "type": "object"
-              },
-              "validated": {
-                "const": "local"
-              }
-            },
-            "required": [
-              "dry_run",
-              "validated",
-              "action",
-              "target"
-            ],
-            "type": "object"
-          },
-          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
-        },
-        "x-craft-provenance": {
-          "properties": {
-            "age_seconds": {
-              "type": "integer"
-            },
-            "backend": {
-              "type": "string"
-            },
-            "scope": {
-              "enum": [
-                "local",
-                "remote"
-              ]
-            },
-            "snapshot_at": {
-              "type": "string"
-            },
-            "source": {
-              "enum": [
-                "local",
-                "live"
-              ]
-            }
-          },
-          "required": [
-            "scope",
-            "source",
-            "backend"
-          ],
-          "type": "object"
-        }
-      },
       "s3a7d02887737830a": {
         "api-key": {
           "description": "API key for authentication (overrides config)",
@@ -16860,168 +16460,6 @@
           "description": "Skip confirmation prompts",
           "type": "boolean",
           "x-default": "false"
-        }
-      },
-      "s3eba4612ba025465": {
-        "anyOf": [
-          {
-            "additionalProperties": false,
-            "description": "Response for adding collection items",
-            "examples": [
-              {
-                "items": [
-                  {
-                    "properties": {},
-                    "title": "Title 1"
-                  }
-                ]
-              }
-            ],
-            "properties": {
-              "items": {
-                "description": "Array of successfully added items",
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "$ref": "#/extensions/contract_definitions/s387371761619cf27"
-                  },
-                  "required": [
-                    "title",
-                    "properties"
-                  ],
-                  "type": "object"
-                },
-                "title": "Successfully Added Items",
-                "type": "array"
-              }
-            },
-            "required": [
-              "items"
-            ],
-            "title": "Collection Add Response",
-            "type": "object",
-            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-            "x-craft-operation": "POST /collections/{collectionId}/items"
-          },
-          {
-            "properties": {
-              "operations": {
-                "items": {
-                  "additionalProperties": false,
-                  "description": "Response for adding collection items",
-                  "examples": [
-                    {
-                      "items": [
-                        {
-                          "properties": {},
-                          "title": "Title 1"
-                        }
-                      ]
-                    }
-                  ],
-                  "properties": {
-                    "items": {
-                      "description": "Array of successfully added items",
-                      "items": {
-                        "additionalProperties": false,
-                        "properties": {
-                          "$ref": "#/extensions/contract_definitions/s387371761619cf27"
-                        },
-                        "required": [
-                          "title",
-                          "properties"
-                        ],
-                        "type": "object"
-                      },
-                      "title": "Successfully Added Items",
-                      "type": "array"
-                    }
-                  },
-                  "required": [
-                    "items"
-                  ],
-                  "title": "Collection Add Response",
-                  "type": "object",
-                  "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
-                  "x-craft-operation": "POST /collections/{collectionId}/items"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "operations"
-            ],
-            "type": "object"
-          }
-        ],
-        "x-craft-command": "collections add",
-        "x-craft-output-variants": {
-          "count": {
-            "properties": {
-              "count": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "count"
-            ],
-            "type": "object"
-          },
-          "dry_run": {
-            "properties": {
-              "action": {
-                "type": "string"
-              },
-              "dry_run": {
-                "const": true
-              },
-              "target": {
-                "type": "object"
-              },
-              "validated": {
-                "const": "local"
-              }
-            },
-            "required": [
-              "dry_run",
-              "validated",
-              "action",
-              "target"
-            ],
-            "type": "object"
-          },
-          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
-        },
-        "x-craft-provenance": {
-          "properties": {
-            "age_seconds": {
-              "type": "integer"
-            },
-            "backend": {
-              "type": "string"
-            },
-            "scope": {
-              "enum": [
-                "local",
-                "remote"
-              ]
-            },
-            "snapshot_at": {
-              "type": "string"
-            },
-            "source": {
-              "enum": [
-                "local",
-                "live"
-              ]
-            }
-          },
-          "required": [
-            "scope",
-            "source",
-            "backend"
-          ],
-          "type": "object"
         }
       },
       "s3fc7ee687b841a8d": {
@@ -18981,184 +18419,6 @@
           "type": "string"
         }
       },
-      "s5e0198fd927deaae": {
-        "cardLayout": {
-          "description": "Applies for 'card' textStyle. Small and square are for laying out in multi-column (2 or 3 depending on screen size, multi-column is only supported for certain block types, not for text). Regular and large are full width cards.",
-          "enum": [
-            "small",
-            "square",
-            "regular",
-            "large"
-          ],
-          "type": "string"
-        },
-        "color": {
-          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
-        },
-        "colorDark": {
-          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
-          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-          "title": "Dark Color",
-          "type": "string"
-        },
-        "content": {
-          "description": "Content of the page block. Array of blocks. Follows the same block schema.",
-          "items": {},
-          "type": "array"
-        },
-        "decorations": {
-          "items": {
-            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
-            "enum": [
-              "callout",
-              "quote"
-            ],
-            "type": "string"
-          },
-          "title": "Decorations",
-          "type": "array"
-        },
-        "font": {
-          "enum": [
-            "system",
-            "serif",
-            "rounded",
-            "mono"
-          ],
-          "type": "string"
-        },
-        "id": {
-          "title": "Block ID",
-          "type": "string"
-        },
-        "indentationLevel": {
-          "description": "The indentation level of the block.",
-          "maximum": 5,
-          "minimum": 0,
-          "title": "Indentation Level",
-          "type": "integer"
-        },
-        "listStyle": {
-          "enum": [
-            "none",
-            "bullet",
-            "numbered",
-            "toggle",
-            "task"
-          ],
-          "type": "string"
-        },
-        "markdown": {
-          "description": "The title of the page block.",
-          "title": "Markdown",
-          "type": "string"
-        },
-        "metadata": {
-          "additionalProperties": false,
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
-          },
-          "required": [
-            "lastModifiedAt",
-            "createdAt",
-            "lastModifiedBy",
-            "createdBy",
-            "clickableLink"
-          ],
-          "title": "Block Metadata",
-          "type": "object"
-        },
-        "styling": {
-          "additionalProperties": false,
-          "description": "Visual styling properties of the page (cover image, colors, fonts, etc.).",
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s270ff98ef90cf4a1"
-          },
-          "title": "Page Styling",
-          "type": "object"
-        },
-        "taskInfo": {
-          "additionalProperties": false,
-          "description": "only interpreted, if listStyle is 'task'",
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
-          },
-          "required": [
-            "state"
-          ],
-          "type": "object"
-        },
-        "textAlignment": {
-          "description": "default is left",
-          "enum": [
-            "left",
-            "center",
-            "right",
-            "justify"
-          ],
-          "type": "string"
-        },
-        "textStyle": {
-          "description": "h1-h4, body, caption for text blocks. card/page for page blocks with visual styling.",
-          "enum": [
-            "card",
-            "page",
-            "h1",
-            "h2",
-            "h3",
-            "h4",
-            "caption",
-            "body"
-          ],
-          "type": "string"
-        },
-        "title": {
-          "additionalProperties": false,
-          "properties": {
-            "attributes": {
-              "items": {
-                "allOf": [
-                  {
-                    "$ref": "#/extensions/contract_definitions/se073f7467fe4d36a"
-                  },
-                  {
-                    "additionalProperties": false,
-                    "properties": {
-                      "end": {
-                        "type": "number"
-                      },
-                      "start": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "start",
-                      "end"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            "value": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "value",
-            "attributes"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "page"
-          ],
-          "title": "Type",
-          "type": "string"
-        }
-      },
       "s5f027c8a66f2fd07": {
         "properties": {
           "complete": {
@@ -19953,6 +19213,184 @@
             "backend"
           ],
           "type": "object"
+        }
+      },
+      "s61cfe8780c22eff4": {
+        "cardLayout": {
+          "description": "Applies for 'card' textStyle. Small and square are for laying out in multi-column (2 or 3 depending on screen size, multi-column is only supported for certain block types, not for text). Regular and large are full width cards.",
+          "enum": [
+            "small",
+            "square",
+            "regular",
+            "large"
+          ],
+          "type": "string"
+        },
+        "color": {
+          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
+        },
+        "colorDark": {
+          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
+          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+          "title": "Dark Color",
+          "type": "string"
+        },
+        "content": {
+          "description": "Content of the page block. Array of blocks. Follows the same block schema.",
+          "items": {},
+          "type": "array"
+        },
+        "decorations": {
+          "items": {
+            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
+            "enum": [
+              "callout",
+              "quote"
+            ],
+            "type": "string"
+          },
+          "title": "Decorations",
+          "type": "array"
+        },
+        "font": {
+          "enum": [
+            "system",
+            "serif",
+            "rounded",
+            "mono"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "title": "Block ID",
+          "type": "string"
+        },
+        "indentationLevel": {
+          "description": "The indentation level of the block.",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Indentation Level",
+          "type": "integer"
+        },
+        "listStyle": {
+          "enum": [
+            "none",
+            "bullet",
+            "numbered",
+            "toggle",
+            "task"
+          ],
+          "type": "string"
+        },
+        "markdown": {
+          "description": "The title of the page block.",
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
+          },
+          "required": [
+            "lastModifiedAt",
+            "createdAt",
+            "lastModifiedBy",
+            "createdBy",
+            "clickableLink"
+          ],
+          "title": "Block Metadata",
+          "type": "object"
+        },
+        "styling": {
+          "additionalProperties": false,
+          "description": "Visual styling properties of the page (cover image, colors, fonts, etc.).",
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s66c6fd5a289d0452"
+          },
+          "title": "Page Styling",
+          "type": "object"
+        },
+        "taskInfo": {
+          "additionalProperties": false,
+          "description": "only interpreted, if listStyle is 'task'",
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "textAlignment": {
+          "description": "default is left",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "type": "string"
+        },
+        "textStyle": {
+          "description": "h1-h4, body, caption for text blocks. card/page for page blocks with visual styling.",
+          "enum": [
+            "card",
+            "page",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "caption",
+            "body"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/extensions/contract_definitions/se073f7467fe4d36a"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "end": {
+                        "type": "number"
+                      },
+                      "start": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "attributes"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "page"
+          ],
+          "title": "Type",
+          "type": "string"
         }
       },
       "s61f442c00a35eeba": {
@@ -20957,6 +20395,90 @@
           "type": "object"
         }
       },
+      "s66c6fd5a289d0452": {
+        "backdrop": {
+          "description": "The backdrop behind the page paper. Serialized JSON with type: 'solid', 'gradient', 'image', 'pattern', or 'none'.",
+          "title": "Backdrop",
+          "type": "string"
+        },
+        "backgroundColor": {
+          "description": "Solid page-paper color: '#lightHex #darkHex' or one hex for both modes. Gradient paper is not exposed here; omit this field to preserve it.",
+          "title": "Background Color",
+          "type": "string"
+        },
+        "coverImage": {
+          "additionalProperties": false,
+          "description": "Cover image displayed at the top of the page.",
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s8e95ca512382464d"
+          },
+          "required": [
+            "url"
+          ],
+          "title": "Cover Image",
+          "type": "object"
+        },
+        "fontFamily": {
+          "anyOf": [
+            {
+              "enum": [
+                "system",
+                "system-serif",
+                "system-rounded",
+                "system-mono"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "system",
+                "system-serif",
+                "system-rounded",
+                "system-mono"
+              ],
+              "type": "string"
+            }
+          ],
+          "description": "The font family used on the page. Accepts canonical values ('system', 'system-serif', 'system-rounded', 'system-mono') and legacy aliases ('sans-serif', 'serif', 'rounded', 'mono').",
+          "title": "Font Family"
+        },
+        "pageWidth": {
+          "description": "The page width type. Controls page content width.",
+          "title": "Page Width",
+          "type": "string"
+        },
+        "separatorStyle": {
+          "anyOf": [
+            {
+              "enum": [
+                "line",
+                "doodle",
+                "washi"
+              ],
+              "type": "string"
+            },
+            {
+              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$",
+              "type": "string"
+            }
+          ]
+        },
+        "textColor": {
+          "description": "The default text color on the page. Appearance-aware format: '#lightHex #darkHex' (e.g. '#1F2225 #F4F4F4') or single hex for both modes.",
+          "title": "Text Color",
+          "type": "string"
+        },
+        "themeColor": {
+          "description": "The accent/theme color of the page (hex color).",
+          "title": "Theme Color",
+          "type": "string"
+        },
+        "themeId": {
+          "description": "The theme identifier applied to the page (e.g. 'default').",
+          "title": "Theme ID",
+          "type": "string"
+        }
+      },
       "s66f9e4be9bd22440": {
         "api-key": {
           "description": "API key for authentication (overrides config)",
@@ -21097,55 +20619,6 @@
           "description": "Skip confirmation prompts",
           "type": "boolean",
           "x-default": "false"
-        }
-      },
-      "s6795e72ca2424591": {
-        "content": {
-          "description": "Content of the collection item block's page. Array of blocks. Follows the same block schema.",
-          "items": {},
-          "type": "array"
-        },
-        "id": {
-          "title": "Block ID",
-          "type": "string"
-        },
-        "markdown": {
-          "description": "The title of the collection item",
-          "title": "Markdown",
-          "type": "string"
-        },
-        "metadata": {
-          "additionalProperties": false,
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
-          },
-          "required": [
-            "lastModifiedAt",
-            "createdAt",
-            "lastModifiedBy",
-            "createdBy",
-            "clickableLink"
-          ],
-          "title": "Block Metadata",
-          "type": "object"
-        },
-        "properties": {
-          "additionalProperties": {},
-          "description": "The properties of the block.",
-          "title": "Properties",
-          "type": "object"
-        },
-        "title": {
-          "description": "The title of the block.",
-          "title": "Title",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "collectionItem"
-          ],
-          "title": "Type",
-          "type": "string"
         }
       },
       "s68629303a2ad1a78": {
@@ -21540,6 +21013,168 @@
           }
         ],
         "x-craft-command": "search",
+        "x-craft-output-variants": {
+          "count": {
+            "properties": {
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "type": "object"
+          },
+          "dry_run": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "dry_run": {
+                "const": true
+              },
+              "target": {
+                "type": "object"
+              },
+              "validated": {
+                "const": "local"
+              }
+            },
+            "required": [
+              "dry_run",
+              "validated",
+              "action",
+              "target"
+            ],
+            "type": "object"
+          },
+          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
+        },
+        "x-craft-provenance": {
+          "properties": {
+            "age_seconds": {
+              "type": "integer"
+            },
+            "backend": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "local",
+                "remote"
+              ]
+            },
+            "snapshot_at": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "local",
+                "live"
+              ]
+            }
+          },
+          "required": [
+            "scope",
+            "source",
+            "backend"
+          ],
+          "type": "object"
+        }
+      },
+      "s694e53d333115df1": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Response for updating collection items",
+            "examples": [
+              {
+                "items": [
+                  {
+                    "properties": {},
+                    "title": "Title 1"
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "items": {
+                "description": "Array of successfully updated items",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "$ref": "#/extensions/contract_definitions/sd9430bd061b47ade"
+                  },
+                  "required": [
+                    "title",
+                    "properties"
+                  ],
+                  "type": "object"
+                },
+                "title": "Successfully Updated Items",
+                "type": "array"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "title": "Collection Update Response",
+            "type": "object",
+            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+            "x-craft-operation": "PUT /collections/{collectionId}/items"
+          },
+          {
+            "properties": {
+              "operations": {
+                "items": {
+                  "additionalProperties": false,
+                  "description": "Response for updating collection items",
+                  "examples": [
+                    {
+                      "items": [
+                        {
+                          "properties": {},
+                          "title": "Title 1"
+                        }
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "items": {
+                      "description": "Array of successfully updated items",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "$ref": "#/extensions/contract_definitions/sd9430bd061b47ade"
+                        },
+                        "required": [
+                          "title",
+                          "properties"
+                        ],
+                        "type": "object"
+                      },
+                      "title": "Successfully Updated Items",
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "title": "Collection Update Response",
+                  "type": "object",
+                  "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+                  "x-craft-operation": "PUT /collections/{collectionId}/items"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "operations"
+            ],
+            "type": "object"
+          }
+        ],
+        "x-craft-command": "collections update",
         "x-craft-output-variants": {
           "count": {
             "properties": {
@@ -24369,191 +24004,6 @@
           "x-default": "false"
         }
       },
-      "s7b99226ba6c88527": {
-        "anyOf": [
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s6d7143fe4cf144cf"
-            },
-            "required": [
-              "type",
-              "id",
-              "markdown"
-            ],
-            "title": "Text Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s5e0198fd927deaae"
-            },
-            "required": [
-              "type",
-              "id",
-              "title",
-              "markdown",
-              "content"
-            ],
-            "title": "Page Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s6795e72ca2424591"
-            },
-            "required": [
-              "type",
-              "id",
-              "title",
-              "properties",
-              "markdown",
-              "content"
-            ],
-            "title": "Collection Item Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s0f1264701619d4ed"
-            },
-            "required": [
-              "type",
-              "id",
-              "url",
-              "markdown"
-            ],
-            "title": "Image Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s36f2a590fe1d2905"
-            },
-            "required": [
-              "type",
-              "id",
-              "url",
-              "markdown"
-            ],
-            "title": "Video Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s36c1be20fb4b8b7e"
-            },
-            "required": [
-              "type",
-              "id",
-              "url",
-              "markdown"
-            ],
-            "title": "File Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/sc068e9ee7b234c24"
-            },
-            "required": [
-              "type",
-              "id",
-              "url",
-              "markdown"
-            ],
-            "title": "Drawing Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/scd857c6249de2608"
-            },
-            "required": [
-              "type",
-              "id",
-              "markdown"
-            ],
-            "title": "Whiteboard Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s91c06a48918a1b50"
-            },
-            "required": [
-              "type",
-              "id",
-              "markdown"
-            ],
-            "title": "Table Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/sd72f9294874cddda"
-            },
-            "required": [
-              "type",
-              "id",
-              "markdown"
-            ],
-            "title": "Collection Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s428c5252887ac7b9"
-            },
-            "required": [
-              "type",
-              "id",
-              "rawCode",
-              "markdown"
-            ],
-            "title": "Code Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/s73c970ee9b992e29"
-            },
-            "required": [
-              "type",
-              "id",
-              "url",
-              "markdown"
-            ],
-            "title": "Rich Link Block",
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "$ref": "#/extensions/contract_definitions/se746324aeac3d8c8"
-            },
-            "required": [
-              "type",
-              "id",
-              "lineStyle",
-              "markdown"
-            ],
-            "title": "Line Block (Separator)",
-            "type": "object"
-          }
-        ]
-      },
       "s7bceff5b650d6671": {
         "anyOf": [
           {
@@ -25339,6 +24789,57 @@
           ],
           "type": "object"
         }
+      },
+      "s84af5e8009521929": {
+        "properties": {
+          "operations": {
+            "items": {
+              "additionalProperties": false,
+              "description": "Response containing an array of blocks",
+              "properties": {
+                "items": {
+                  "description": "Array of blocks",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/extensions/contract_definitions/sdba9b99b58aa21f3"
+                      },
+                      {
+                        "additionalProperties": {},
+                        "properties": {
+                          "color": {
+                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                            "type": "string"
+                          },
+                          "colorDark": {
+                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    ],
+                    "title": "Block Response"
+                  },
+                  "title": "Blocks",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "title": "Blocks Array Response",
+              "type": "object",
+              "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+              "x-craft-operation": "POST /blocks"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "type": "object"
       },
       "s84f8d8e814274d6c": {
         "api-key": {
@@ -26209,88 +25710,6 @@
           "type": "string"
         },
         "version": {
-          "type": "string"
-        }
-      },
-      "s91c06a48918a1b50": {
-        "color": {
-          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
-        },
-        "colorDark": {
-          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
-          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-          "title": "Dark Color",
-          "type": "string"
-        },
-        "decorations": {
-          "items": {
-            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
-            "enum": [
-              "callout",
-              "quote"
-            ],
-            "type": "string"
-          },
-          "title": "Decorations",
-          "type": "array"
-        },
-        "id": {
-          "title": "Block ID",
-          "type": "string"
-        },
-        "indentationLevel": {
-          "description": "The indentation level of the block.",
-          "maximum": 5,
-          "minimum": 0,
-          "title": "Indentation Level",
-          "type": "integer"
-        },
-        "listStyle": {
-          "enum": [
-            "none",
-            "bullet",
-            "numbered",
-            "toggle",
-            "task"
-          ],
-          "type": "string"
-        },
-        "markdown": {
-          "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
-          "title": "Markdown",
-          "type": "string"
-        },
-        "metadata": {
-          "additionalProperties": false,
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
-          },
-          "required": [
-            "lastModifiedAt",
-            "createdAt",
-            "lastModifiedBy",
-            "createdBy",
-            "clickableLink"
-          ],
-          "title": "Block Metadata",
-          "type": "object"
-        },
-        "taskInfo": {
-          "additionalProperties": false,
-          "description": "only interpreted, if listStyle is 'task'",
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
-          },
-          "required": [
-            "state"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "table"
-          ],
-          "title": "Type",
           "type": "string"
         }
       },
@@ -29669,6 +29088,103 @@
           "type": "object"
         }
       },
+      "sb113f670de04d4bd": {
+        "color": {
+          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
+        },
+        "colorDark": {
+          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
+          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+          "title": "Dark Color",
+          "type": "string"
+        },
+        "decorations": {
+          "items": {
+            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
+            "enum": [
+              "callout",
+              "quote"
+            ],
+            "type": "string"
+          },
+          "title": "Decorations",
+          "type": "array"
+        },
+        "id": {
+          "title": "Block ID",
+          "type": "string"
+        },
+        "indentationLevel": {
+          "description": "The indentation level of the block.",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Indentation Level",
+          "type": "integer"
+        },
+        "listStyle": {
+          "enum": [
+            "none",
+            "bullet",
+            "numbered",
+            "toggle",
+            "task"
+          ],
+          "type": "string"
+        },
+        "markdown": {
+          "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
+          },
+          "required": [
+            "lastModifiedAt",
+            "createdAt",
+            "lastModifiedBy",
+            "createdBy",
+            "clickableLink"
+          ],
+          "title": "Block Metadata",
+          "type": "object"
+        },
+        "rowIds": {
+          "description": "Read-only native row IDs in the same display order as rows.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tableFormatting": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/se308bdd758d34325"
+          },
+          "type": "object"
+        },
+        "taskInfo": {
+          "additionalProperties": false,
+          "description": "only interpreted, if listStyle is 'task'",
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "table"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
       "sb18452d136a4905c": {
         "anyOf": [
           {
@@ -30693,6 +30209,57 @@
           "type": "object"
         }
       },
+      "sb869ebde11c8b191": {
+        "properties": {
+          "operations": {
+            "items": {
+              "additionalProperties": false,
+              "description": "Response containing an array of blocks",
+              "properties": {
+                "items": {
+                  "description": "Array of blocks",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/extensions/contract_definitions/sdba9b99b58aa21f3"
+                      },
+                      {
+                        "additionalProperties": {},
+                        "properties": {
+                          "color": {
+                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                            "type": "string"
+                          },
+                          "colorDark": {
+                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    ],
+                    "title": "Block Response"
+                  },
+                  "title": "Blocks",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "title": "Blocks Array Response",
+              "type": "object",
+              "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+              "x-craft-operation": "PUT /blocks"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "type": "object"
+      },
       "sbd311bdef9eeb196": {
         "properties": {
           "message": {
@@ -30832,6 +30399,122 @@
             "type": "object"
           },
           "type": "array"
+        }
+      },
+      "sbd86fd46e2178030": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Response containing an array of blocks",
+            "properties": {
+              "items": {
+                "description": "Array of blocks",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/extensions/contract_definitions/sdba9b99b58aa21f3"
+                    },
+                    {
+                      "additionalProperties": {},
+                      "properties": {
+                        "color": {
+                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                          "type": "string"
+                        },
+                        "colorDark": {
+                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "title": "Block Response"
+                },
+                "title": "Blocks",
+                "type": "array"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "title": "Blocks Array Response",
+            "type": "object",
+            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+            "x-craft-operation": "POST /blocks"
+          },
+          {
+            "$ref": "#/extensions/contract_definitions/s84af5e8009521929"
+          }
+        ],
+        "x-craft-command": "blocks add",
+        "x-craft-output-variants": {
+          "count": {
+            "properties": {
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "type": "object"
+          },
+          "dry_run": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "dry_run": {
+                "const": true
+              },
+              "target": {
+                "type": "object"
+              },
+              "validated": {
+                "const": "local"
+              }
+            },
+            "required": [
+              "dry_run",
+              "validated",
+              "action",
+              "target"
+            ],
+            "type": "object"
+          },
+          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
+        },
+        "x-craft-provenance": {
+          "properties": {
+            "age_seconds": {
+              "type": "integer"
+            },
+            "backend": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "local",
+                "remote"
+              ]
+            },
+            "snapshot_at": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "local",
+                "live"
+              ]
+            }
+          },
+          "required": [
+            "scope",
+            "source",
+            "backend"
+          ],
+          "type": "object"
         }
       },
       "sbe8b8a7bede2765d": {
@@ -31520,6 +31203,122 @@
           }
         ],
         "x-craft-command": "collections active-view set",
+        "x-craft-output-variants": {
+          "count": {
+            "properties": {
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "type": "object"
+          },
+          "dry_run": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "dry_run": {
+                "const": true
+              },
+              "target": {
+                "type": "object"
+              },
+              "validated": {
+                "const": "local"
+              }
+            },
+            "required": [
+              "dry_run",
+              "validated",
+              "action",
+              "target"
+            ],
+            "type": "object"
+          },
+          "projection": "--fields, --transform and --output-only change the selected shape; --format raw preserves upstream bytes; compact may emit an array"
+        },
+        "x-craft-provenance": {
+          "properties": {
+            "age_seconds": {
+              "type": "integer"
+            },
+            "backend": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "local",
+                "remote"
+              ]
+            },
+            "snapshot_at": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "local",
+                "live"
+              ]
+            }
+          },
+          "required": [
+            "scope",
+            "source",
+            "backend"
+          ],
+          "type": "object"
+        }
+      },
+      "sc662406e120195e6": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Response containing an array of blocks",
+            "properties": {
+              "items": {
+                "description": "Array of blocks",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/extensions/contract_definitions/sdba9b99b58aa21f3"
+                    },
+                    {
+                      "additionalProperties": {},
+                      "properties": {
+                        "color": {
+                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                          "type": "string"
+                        },
+                        "colorDark": {
+                          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "title": "Block Response"
+                },
+                "title": "Blocks",
+                "type": "array"
+              }
+            },
+            "required": [
+              "items"
+            ],
+            "title": "Blocks Array Response",
+            "type": "object",
+            "x-craft-cli-contract": "upstream REST payload; CLI convenience output may add or flatten fields",
+            "x-craft-operation": "PUT /blocks"
+          },
+          {
+            "$ref": "#/extensions/contract_definitions/sb869ebde11c8b191"
+          }
+        ],
+        "x-craft-command": "blocks update",
         "x-craft-output-variants": {
           "count": {
             "properties": {
@@ -32661,6 +32460,117 @@
           "type": "object"
         }
       },
+      "sd48f70cd8853518d": {
+        "color": {
+          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
+        },
+        "colorDark": {
+          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
+          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+          "title": "Dark Color",
+          "type": "string"
+        },
+        "decorations": {
+          "items": {
+            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
+            "enum": [
+              "callout",
+              "quote"
+            ],
+            "type": "string"
+          },
+          "title": "Decorations",
+          "type": "array"
+        },
+        "id": {
+          "title": "Block ID",
+          "type": "string"
+        },
+        "indentationLevel": {
+          "description": "The indentation level of the block.",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Indentation Level",
+          "type": "integer"
+        },
+        "lineStyle": {
+          "default": "regular",
+          "description": "pageBreak lineStyle is just a strong visual separator within a page (chunks to page-looking groups visually). It does not affect the page block hierarchy.",
+          "enum": [
+            "strong",
+            "regular",
+            "light",
+            "extraLight",
+            "pageBreak"
+          ],
+          "type": "string"
+        },
+        "listStyle": {
+          "enum": [
+            "none",
+            "bullet",
+            "numbered",
+            "toggle",
+            "task"
+          ],
+          "type": "string"
+        },
+        "markdown": {
+          "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
+          "title": "Markdown",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": false,
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
+          },
+          "required": [
+            "lastModifiedAt",
+            "createdAt",
+            "lastModifiedBy",
+            "createdBy",
+            "clickableLink"
+          ],
+          "title": "Block Metadata",
+          "type": "object"
+        },
+        "separatorStyle": {
+          "anyOf": [
+            {
+              "enum": [
+                "line",
+                "doodle",
+                "washi"
+              ],
+              "type": "string"
+            },
+            {
+              "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$",
+              "type": "string"
+            }
+          ],
+          "description": "Separator style for the line block (washi tape pattern, doodle, or regular line)."
+        },
+        "taskInfo": {
+          "additionalProperties": false,
+          "description": "only interpreted, if listStyle is 'task'",
+          "properties": {
+            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "line"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
       "sd4b68c42b7104eef": {
         "properties": {
           "message": {
@@ -33244,6 +33154,55 @@
           "type": "object"
         }
       },
+      "sd9430bd061b47ade": {
+        "content": {
+          "description": "Array of blocks representing the item's page content. Follows the same block schema as /blocks endpoint.",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/extensions/contract_definitions/sdba9b99b58aa21f3"
+              },
+              {
+                "additionalProperties": {},
+                "properties": {
+                  "color": {
+                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                    "type": "string"
+                  },
+                  "colorDark": {
+                    "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            ],
+            "title": "Block Response"
+          },
+          "title": "Content",
+          "type": "array"
+        },
+        "id": {
+          "description": "The unique identifier of the collection item.",
+          "title": "Item ID",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": false,
+          "description": "Properties of the Collection.",
+          "examples": [
+            {}
+          ],
+          "properties": {},
+          "title": "Properties",
+          "type": "object"
+        },
+        "title": {
+          "description": "Title of the item.",
+          "title": "Title",
+          "type": "string"
+        }
+      },
       "sda32880582780ce5": {
         "api-key": {
           "description": "API key for authentication (overrides config)",
@@ -33510,6 +33469,191 @@
           "type": "boolean",
           "x-default": "false"
         }
+      },
+      "sdba9b99b58aa21f3": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s6d7143fe4cf144cf"
+            },
+            "required": [
+              "type",
+              "id",
+              "markdown"
+            ],
+            "title": "Text Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s61cfe8780c22eff4"
+            },
+            "required": [
+              "type",
+              "id",
+              "title",
+              "markdown",
+              "content"
+            ],
+            "title": "Page Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s0dc6946d147ae57f"
+            },
+            "required": [
+              "type",
+              "id",
+              "title",
+              "properties",
+              "markdown",
+              "content"
+            ],
+            "title": "Collection Item Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s0f1264701619d4ed"
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "markdown"
+            ],
+            "title": "Image Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s36f2a590fe1d2905"
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "markdown"
+            ],
+            "title": "Video Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s36c1be20fb4b8b7e"
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "markdown"
+            ],
+            "title": "File Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/sc068e9ee7b234c24"
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "markdown"
+            ],
+            "title": "Drawing Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/scd857c6249de2608"
+            },
+            "required": [
+              "type",
+              "id",
+              "markdown"
+            ],
+            "title": "Whiteboard Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/sb113f670de04d4bd"
+            },
+            "required": [
+              "type",
+              "id",
+              "markdown"
+            ],
+            "title": "Table Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/sd72f9294874cddda"
+            },
+            "required": [
+              "type",
+              "id",
+              "markdown"
+            ],
+            "title": "Collection Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s428c5252887ac7b9"
+            },
+            "required": [
+              "type",
+              "id",
+              "rawCode",
+              "markdown"
+            ],
+            "title": "Code Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/s73c970ee9b992e29"
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "markdown"
+            ],
+            "title": "Rich Link Block",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "$ref": "#/extensions/contract_definitions/sd48f70cd8853518d"
+            },
+            "required": [
+              "type",
+              "id",
+              "lineStyle",
+              "markdown"
+            ],
+            "title": "Line Block (Separator)",
+            "type": "object"
+          }
+        ]
       },
       "sdcdfdaaf730de859": {
         "properties": {
@@ -34039,6 +34183,108 @@
             "backend"
           ],
           "type": "object"
+        }
+      },
+      "se308bdd758d34325": {
+        "alternatingRowColor": {
+          "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cells": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "backgroundColor": {
+                "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "column": {
+                "description": "1-based column within the table. The first column is 1, including a header column.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "row": {
+                "description": "1-based row within the table. The first row is 1, including a header row.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "row",
+              "column",
+              "backgroundColor"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "clearCellFills": {
+          "additionalProperties": false,
+          "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+          "properties": {
+            "columns": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "rows": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "rows",
+            "columns"
+          ],
+          "type": "object"
+        },
+        "columns": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "column": {
+                "description": "1-based column within the table. The first column is 1, including a header column.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "width": {
+                "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "column",
+              "width"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "headerColumn": {
+          "description": "Style the first column as a header.",
+          "type": "boolean"
+        },
+        "headerRow": {
+          "description": "Style the first row as a header.",
+          "type": "boolean"
         }
       },
       "se322fc71a3759f6e": {
@@ -34715,117 +34961,6 @@
           "description": "Skip confirmation prompts",
           "type": "boolean",
           "x-default": "false"
-        }
-      },
-      "se746324aeac3d8c8": {
-        "color": {
-          "$ref": "#/extensions/contract_definitions/scabcc6b32328d432"
-        },
-        "colorDark": {
-          "description": "Exact dark-mode hex (#RRGGBB or #RRGGBBAA). Requires color without a pair on input; without an input pair, omitted input generates dark from color. Returned with color on colored blocks. Copy both fields for exact reuse.",
-          "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$",
-          "title": "Dark Color",
-          "type": "string"
-        },
-        "decorations": {
-          "items": {
-            "description": "callout adds a background box; quote adds a quote decoration. Use the block color field to color the decoration.",
-            "enum": [
-              "callout",
-              "quote"
-            ],
-            "type": "string"
-          },
-          "title": "Decorations",
-          "type": "array"
-        },
-        "id": {
-          "title": "Block ID",
-          "type": "string"
-        },
-        "indentationLevel": {
-          "description": "The indentation level of the block.",
-          "maximum": 5,
-          "minimum": 0,
-          "title": "Indentation Level",
-          "type": "integer"
-        },
-        "lineStyle": {
-          "default": "regular",
-          "description": "pageBreak lineStyle is just a strong visual separator within a page (chunks to page-looking groups visually). It does not affect the page block hierarchy.",
-          "enum": [
-            "strong",
-            "regular",
-            "light",
-            "extraLight",
-            "pageBreak"
-          ],
-          "type": "string"
-        },
-        "listStyle": {
-          "enum": [
-            "none",
-            "bullet",
-            "numbered",
-            "toggle",
-            "task"
-          ],
-          "type": "string"
-        },
-        "markdown": {
-          "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
-          "title": "Markdown",
-          "type": "string"
-        },
-        "metadata": {
-          "additionalProperties": false,
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s6cfa158d9a3944e8"
-          },
-          "required": [
-            "lastModifiedAt",
-            "createdAt",
-            "lastModifiedBy",
-            "createdBy",
-            "clickableLink"
-          ],
-          "title": "Block Metadata",
-          "type": "object"
-        },
-        "separatorStyle": {
-          "anyOf": [
-            {
-              "enum": [
-                "line",
-                "doodle",
-                "washi"
-              ],
-              "type": "string"
-            },
-            {
-              "pattern": "^washi\\([^)]+\\)$",
-              "type": "string"
-            }
-          ],
-          "description": "Separator style for the line block (washi tape pattern, doodle, or regular line)."
-        },
-        "taskInfo": {
-          "additionalProperties": false,
-          "description": "only interpreted, if listStyle is 'task'",
-          "properties": {
-            "$ref": "#/extensions/contract_definitions/s0608ffe85e239aca"
-          },
-          "required": [
-            "state"
-          ],
-          "type": "object"
-        },
-        "type": {
-          "enum": [
-            "line"
-          ],
-          "title": "Type",
-          "type": "string"
         }
       },
       "seac09d7c234d2ddf": {
@@ -37347,7 +37482,7 @@
                           "type": "string"
                         },
                         {
-                          "pattern": "^washi\\([^)]+\\)$",
+                          "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$",
                           "type": "string"
                         }
                       ]
@@ -38342,7 +38477,7 @@
                       "type": "string"
                     },
                     {
-                      "pattern": "^washi\\([^)]+\\)$",
+                      "pattern": "^washi\\(\\s*([^,\\s)][^,)]*)(?:,\\s*([^)]+))?\\)$",
                       "type": "string"
                     }
                   ],
@@ -38637,6 +38772,113 @@
                   "description": "The markdown content of the block. May include Craft-specific extensions such as structural tags and special link formats. See the Craft Markdown Extensions section in the API description for the full reference.",
                   "title": "Markdown",
                   "type": "string"
+                },
+                "tableFormatting": {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "alternatingRowColor": {
+                      "description": "Alternating row background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Explicit cell fills take precedence. Null clears it.",
+                      "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cells": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "backgroundColor": {
+                            "description": "Whole-cell background. Use #RRGGBB or #RRGGBBAA, optionally followed by a space and a dark-mode hex. Null clears the fill.",
+                            "pattern": "^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?(?: #[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)?$",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "column": {
+                            "description": "1-based column within the table. The first column is 1, including a header column.",
+                            "maximum": 9007199254740991,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "row": {
+                            "description": "1-based row within the table. The first row is 1, including a header row.",
+                            "maximum": 9007199254740991,
+                            "minimum": 1,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "row",
+                          "column",
+                          "backgroundColor"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "clearCellFills": {
+                      "additionalProperties": false,
+                      "description": "Clear fills in the top-left rectangle of this size before applying cells. Read snapshots include the source dimensions.",
+                      "properties": {
+                        "columns": {
+                          "maximum": 9007199254740991,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "maximum": 9007199254740991,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "rows",
+                        "columns"
+                      ],
+                      "type": "object"
+                    },
+                    "columns": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "column": {
+                            "description": "1-based column within the table. The first column is 1, including a header column.",
+                            "maximum": 9007199254740991,
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "width": {
+                            "description": "Positive percentage of the client reference column width, e.g. \"64%\" or \"33.33%\". Null restores automatic width.",
+                            "pattern": "^(?!0+(?:\\.0+)?%)\\d+(?:\\.\\d+)?%$",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "column",
+                          "width"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "headerColumn": {
+                      "description": "Style the first column as a header.",
+                      "type": "boolean"
+                    },
+                    "headerRow": {
+                      "description": "Style the first row as a header.",
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
                 },
                 "taskInfo": {
                   "description": "only interpreted, if listStyle is 'task'",
