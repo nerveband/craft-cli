@@ -47,6 +47,7 @@ No interactive login. Set credentials via:
 Only for an explicitly requested release. When the user says "go release", "run the release", or otherwise asks to release craft-cli, follow `prompts/release.md` end to end. Source work does not authorize external publication; if the version bump is ambiguous, ask before version edits or tagging.
 
 - Run the full pre-release checks: `go test ./...`, `go vet ./...`, and `go build -o craft-cli .`
+- Compare the live Craft contract with the pin: `python3 scripts/craft_contract.py --check`. On drift, review the diff, update the CLI and fixtures, then refresh the pin, its capture date in `docs/contracts/README.md`, and `docs/command-reference.json`. No scheduled job does this
 - Verify `cmd/root.go` has the intended version before tagging
 - Run the documented live/core CLI checks and output-format checks when credentials/profiles are available
 - Check direct dependencies with `go list -m -u -f '{{if and (not .Indirect) .Update}}{{.Path}} {{.Version}} -> {{.Update.Version}}{{end}}' all`. Apply every direct update before releasing (`go get PKG@latest && go mod tidy`), then re-run `go vet ./...` and `go test ./...`. Do not defer updates to a later release. This includes `github.com/creativeprojects/go-selfupdate`, which powers `craft upgrade`

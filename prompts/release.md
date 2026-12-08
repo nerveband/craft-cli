@@ -13,6 +13,7 @@ Run the full pre-release check, release pipeline, and post-release verification.
 2. Run `go vet ./...` for static analysis
 3. Run `go build -o craft-cli .` to verify the binary builds
 4. Verify version in `cmd/root.go` matches the intended release version. Run `python3 scripts/verify_agent_contract.py /tmp/craft-cli`, the pinned CLI Spec validator, and `scripts/verify_cli_schemas.py` (jsonschema required). Regenerate `docs/command-reference.json` from the release binary whenever command contracts or version change.
+4a. Compare the live Craft contract with the pin: `python3 scripts/craft_contract.py --check`. On drift, review the diff, update affected code and fixtures, then run `python3 scripts/craft_contract.py`, update the capture date in `docs/contracts/README.md`, and regenerate `docs/command-reference.json`. There is no scheduled drift job.
 
 **API integration verification:**
 5. Test core operations against the live Craft Connect API:
